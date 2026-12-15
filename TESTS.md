@@ -17,4 +17,10 @@ Run `npm test` after installing dependencies. Current source is in `tests/engine
 
 These are test sources, not proof of passing checks. The structured validation tests cover manual inputs today; required LLM-output tests must also exercise the actual intake validator when implemented. The existing-discount test does not substitute for a full optimisation-lever double-counting test. Add that when optimisation exists.
 
+## Draft persistence regression tests
+
+`tests/draft-storage.test.ts` covers restoring prior values, preserving the last valid draft during incomplete numeric edits, recovering from malformed/incompatible data, and blocked storage access.
+
+Validation on 2026-12-15: lint, TypeScript, all 14 tests across two files, and the production build passed using the installed tools' Node entrypoints. npm script dispatch from the managed shell could not find the eslint shim; direct execution succeeded. No browser or production database validation has been completed.
+
 Pending: route/API failures, database integration, browser happy path, actual AI-output validation and compatible-lever scenarios.

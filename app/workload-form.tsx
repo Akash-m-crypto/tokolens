@@ -1,27 +1,31 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
 import { models } from '../lib/catalog';
 import { inputSchema, type Workload } from '../lib/schema';
-const key = 'tokolens:draft:v1';
+import { restoreDraft, persistDraft } from '../lib/draft-storage';
 const initial = (): Workload => ({ modelId: models[0].id, requests: 40000, inputTokens: 1500, outputTokens: 300, task: 'chat', quality: 'good enough is fine', repeatedPrefixPercent: 0, delayTolerantPercent: 0, existingDiscountPercent: 0 });
 export default function WorkloadForm({ storage }: { storage: string }) {
-  const [workloads, setWorkloads] = useState<Workload[]>([initial()]);
-  const [ready, setReady] = useState(false);
+  const ready = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
+  // Server HTML and the first hydration render agree. Only mount the form once
+  // browser storage is available, so its lazy initializer cannot overwrite a draft.
+  if (!ready) return <section className="form-panel" aria-busy="true"><p role="status">Preparing your workload form…</p></section>;
+  return <BrowserWorkloadForm storage={storage}/>;
+}
+const subscribe = () => () => {};
+const clientSnapshot = () => true;
+const serverSnapshot = () => false;
+function BrowserWorkloadForm({ storage }: { storage: string }) {
+  const [draft, setDraft] = useState(() => restoreDraft(() => window.localStorage, [initial()]));
+  const { workloads, notice } = draft;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
   const router = useRouter();
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(key);
-      if (saved) { const parsed = inputSchema.safeParse(JSON.parse(saved)); if (parsed.success) setWorkloads(parsed.data.workloads); else setNotice('The saved draft was incompatible. A new form is ready.'); }
-    } catch { setNotice('Your draft could not be restored. You can still use the form.'); }
-    setReady(true);
-  }, []);
-  useEffect(() => {
-    if (ready) { try { localStorage.setItem(key, JSON.stringify({ workloads })); } catch { setNotice('Browser storage is unavailable. Keep this tab open to retain your draft.'); } }
-  }, [workloads, ready]);
+  function setWorkloads(change: (lines: Workload[]) => Workload[]) {
+    const next = change(workloads);
+    const notice = persistDraft(() => window.localStorage, next);
+    setDraft({ workloads: next, notice });
+  }
   function update(index: number, patch: Partial<Workload>) { setWorkloads(lines => lines.map((line, i) => i === index ? { ...line, ...patch } : line)); }
   async function submit(event: React.FormEvent) {
     event.preventDefault(); setError('');
@@ -39,7 +43,7 @@ export default function WorkloadForm({ storage }: { storage: string }) {
     <div className="section-head"><div><p className="eyebrow">01 / YOUR WORKLOAD</p><h2>Let’s start with the numbers.</h2></div><span className="quiet">USD · monthly usage</span></div>
     <p className="note">First milestone: manual entry and baseline costs. One sourced model is available while the full catalogue is researched.</p>
     {notice && <p role="status" className="note">{notice}</p>}
-    <fieldset disabled={busy || !ready} className="workloads">
+    <fieldset disabled={busy} className="workloads">
     {workloads.map((line, index) => <section className="workload" key={index}>
       <div className="section-head"><h3>Workload {String(index + 1).padStart(2, '0')}</h3>{workloads.length > 1 && <button type="button" className="text-button" onClick={() => setWorkloads(lines => lines.filter((_, i) => i !== index))}>Remove workload {index + 1}</button>}</div>
       <div className="grid">
@@ -52,6 +56,6 @@ export default function WorkloadForm({ storage }: { storage: string }) {
     </section>)}
     <button className="secondary" type="button" disabled={workloads.length >= 10} onClick={() => setWorkloads(lines => [...lines, initial()])}>+ Add workload</button>
     </fieldset>
-    <div className="submit-area"><p className="quiet">Generating saves a report accessible to anyone with its link. {storage === 'local' && 'Local preview: reports are saved on this computer and links work only while this app is running.'}</p>{error && <p role="alert" className="error">{error}</p>}<button className="primary" type="submit" disabled={busy || !ready}>{busy ? 'Saving your baseline…' : 'Calculate & save baseline →'}</button></div>
+    <div className="submit-area"><p className="quiet">Generating saves a report accessible to anyone with its link. {storage === 'local' && 'Local preview: reports are saved on this computer and links work only while this app is running.'}</p>{error && <p role="alert" className="error">{error}</p>}<button className="primary" type="submit" disabled={busy}>{busy ? 'Saving your baseline…' : 'Calculate & save baseline →'}</button></div>
   </form>;
 }

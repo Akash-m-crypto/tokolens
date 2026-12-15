@@ -29,6 +29,6 @@ For durable deployment, create a Postgres database, execute `db/schema.sql`, and
 - Live URL: not deployed.
 - Demo video: not recorded.
 - Screenshots: capture at least three after browser validation.
-- CI: workflow written; lockfile, installation and successful checks still required.
+- Validation: dependencies installed by Arpit; lint, type-check, 14 tests and production build passed on 2026-12-15 via direct Node entrypoints. Remote CI and browser behaviour still need verification. Commit the generated lockfile with this fix.
 
 See BUILD_LOG.md for actual progress and TESTS.md for the current test inventory.
