@@ -29,6 +29,6 @@ For durable deployment, create a Postgres database, execute `db/schema.sql`, and
 - Live URL: not deployed.
 - Demo video: not recorded.
 - Screenshots: capture at least three after browser validation.
-- Validation: lint, type-check, 27 unit/regression tests, production build and production HTTP report creation/reload checks passed on 2026-12-15 via direct Node entrypoints. Arpit manually confirmed draft persistence in the baseline milestone. New-dashboard visual checks, real database integration and remote CI remain unverified.
+- Validation: lint, type-check, 27 unit/regression tests, production build and production HTTP report creation/reload checks passed on 2026-12-15 via direct Node entrypoints. Akash manually confirmed draft persistence in the baseline milestone. New-dashboard visual checks, real database integration and remote CI remain unverified.
 
 See BUILD_LOG.md for actual progress and TESTS.md for the current test inventory.
