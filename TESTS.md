@@ -23,4 +23,26 @@ These are test sources, not proof of passing checks. The structured validation t
 
 Validation on 2026-12-15: lint, TypeScript, all 14 tests across two files, and the production build passed using the installed tools' Node entrypoints. npm script dispatch from the managed shell could not find the eslint shim; direct execution succeeded. No browser or production database validation has been completed.
 
-Pending: route/API failures, database integration, browser happy path, actual AI-output validation and compatible-lever scenarios.
+## Optimisation tests
+
+`tests/optimise.test.ts` (13 tests, run with `npm test`):
+
+| Test | Purpose |
+| --- | --- |
+| Six providers / unique IDs | Catalogue coverage; two actual DeepSeek models rather than aliases |
+| Known replacement example | Independent $480 → $14.64 monthly arithmetic |
+| Frontier eligibility | Frontier alternatives and no easy-model routing |
+| Read/write plus batch partition | Independent $1.54 cache and $1.27 mixed scenario, no stacked discounts |
+| Stronger synchronous caching | Does not force more expensive batch processing |
+| Cold cache after partition | Accounts for first requests separately on reduced traffic |
+| Prefix threshold / single request | No unsupported cache savings |
+| Existing free contract | No invented savings or additional Meterline stacking |
+| Unverified levers | Zero unverified cache/batch benefit |
+| Mixed-scenario reconciliation | Chart contributions equal savings across all models and requirements |
+| Routing assumptions | Explicit easy share and zero-share opt-out |
+| Unsupported long context | Rejects rather than misprices large inputs |
+| Task-specific tiers | Classification eligibility differs from general chat |
+
+All 27 unit/regression tests, lint, type-check and production build passed on 2026-12-15 after the optimisation changes. `tests/http-smoke.cjs` additionally checks the production home, invalid-input response, report creation, exact rendered sample figures, saved-report reload and missing-report response. Run `npm run build`, start `npm run start -- -p 3100` in another terminal, then run `npm run test:smoke`; it creates a local test report. Production HTTP checks passed; this is not visual/browser automation.
+
+Pending: real database integration, visual/browser checks for the new dashboard and actual AI-output validation. The existing draft schema tests do not replace tests for an implemented LLM intake endpoint.

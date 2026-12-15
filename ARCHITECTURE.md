@@ -24,6 +24,8 @@ Next.js and TypeScript share types across forms and server code and support repo
 
 ## Cost and latency
 
+The deterministic optimiser retains the baseline engine for old reports and attaches an optional optimisation snapshot to new reports. Task thresholds filter candidates; retaining the current model remains a reference option. Each candidate accounts for its own cache reads/writes and disjoint batch traffic. Routing compares an easy-model share with retained original-model traffic. Report chart contributions telescope from baseline to final cost, including any negative model-change contribution. Meterline is shown separately and is not stacked onto existing contract discounts. Historical baseline-only reports remain unchanged.
+
 No LLM calls exist yet. Future intake must enforce length limits, timeouts, output bounds, per-IP durable rate limits and atomic worst-case budget reservation before each request. Fail closed when budget accounting is unavailable; manual calculations remain available. Do not deploy the intake endpoint before this exists.
 
 ## 10,000 reports/day

@@ -1,14 +1,14 @@
 # TokoLens by Meterline
 
-TokoLens is an independent LLM API cost audit for technical founders and engineering leads. The first milestone accepts manually entered workloads, validates them, calculates a transparent monthly baseline, and saves a report with an honest baseline-only verdict.
+TokoLens is an independent LLM API cost audit for technical founders and engineering leads. It compares manually entered workloads against sourced pricing and task tiers, then saves a report with a verdict, an incremental savings chart and expandable evidence.
 
 ## Current status
 
-Source scaffold, not a complete assignment submission. One officially sourced Google model is included to establish the engine. Optimisation, the required six-provider catalogue, AI intake, email, lead capture, rate limiting, social previews and production deployment remain outstanding. No savings or model-quality superiority is claimed.
+Optimisation milestone, not a complete assignment submission. Nineteen models cover six providers; DeepSeek has only two distinct current models, an explicit exception to the requested three per provider. Replacement, caching, batch, routing and an illustrative Meterline offer are calculated deterministically. Task tiers and token volumes are planning assumptions, not proof of replacement quality. AI intake, email, lead capture, abuse controls, social previews and production deployment remain outstanding.
 
 ## Quick start
 
-Use Node.js 24 and npm. Run `npm install`, `npm run dev`, then open http://localhost:3000. Once a package-lock.json has been generated, commit it and use `npm ci` thereafter.
+Use Node.js 24 and npm. Run `npm ci`, `npm run dev`, then open http://localhost:3000. The committed lockfile pins the dependency installation.
 
 Validation: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
@@ -20,7 +20,7 @@ For durable deployment, create a Postgres database, execute `db/schema.sql`, and
 
 1. Next.js with TypeScript keeps UI, server validation and reports in one application.
 2. Deterministic calculations precede AI intake so the app can work independently of an LLM.
-3. One researched model precedes broad catalogue expansion; placeholders are not presented as real prices.
+3. Sourced prices and explicit task-tier judgments replace brand-wide rankings; unverified discounts receive zero savings. Input scope is capped at 100,000 input and 16,000 output tokens/request until long-context pricing is supported.
 4. Reports freeze inputs and pricing evidence rather than changing silently with catalogue updates.
 5. Local files make the first slice usable without accounts; a Postgres adapter provides the production storage path. This is explicitly a development fallback.
 
@@ -29,6 +29,6 @@ For durable deployment, create a Postgres database, execute `db/schema.sql`, and
 - Live URL: not deployed.
 - Demo video: not recorded.
 - Screenshots: capture at least three after browser validation.
-- Validation: dependencies installed by Arpit; lint, type-check, 14 tests and production build passed on 2026-12-15 via direct Node entrypoints. Remote CI and browser behaviour still need verification. Commit the generated lockfile with this fix.
+- Validation: lint, type-check, 27 unit/regression tests, production build and production HTTP report creation/reload checks passed on 2026-12-15 via direct Node entrypoints. Arpit manually confirmed draft persistence in the baseline milestone. New-dashboard visual checks, real database integration and remote CI remain unverified.
 
 See BUILD_LOG.md for actual progress and TESTS.md for the current test inventory.
