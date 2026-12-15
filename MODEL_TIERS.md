@@ -26,10 +26,10 @@ These are conservative product judgments supported by official capability descri
 
 ## Where judgment enters
 
-- Google: choosing-a-model separates long-horizon Carbon, complex engineering Neon, everyday Hydrogen and high-volume extraction/summarisation Flash-Lite. Mapping those descriptions to the six numeric task thresholds is our judgment; Neon frontier placement is restricted to code/agentic.
+- Google: choosing-a-model separates long-horizon Carbon, complex engineering Neon, everyday Hydrogen and high-volume extraction/summarisation Flash-Lite. Mapping those descriptions to the six numeric task thresholds is my judgment; Neon frontier placement is restricted to code/agentic.
 - OpenAI: Astra is documented for complex coding/research; Sol for everyday work and agents; Luna for focused high-volume tasks. Luna classification tier 2 is a hypothesis requiring task validation. These placements do not prove equivalence across providers.
 - Anthropic: capability-first guidance supports Fable/Opus for complex work, balanced Sonnet and high-volume Haiku. Haiku classification tier 2 follows its stated extraction/routing focus; other Haiku tasks are conservatively tier 1.
-- Mistral: Large 4 and Small 4 documentation supports general reasoning, structured output, tools and Q&A. We assign balanced tiers, not global frontier equivalence. Small agentic tier 1 and Ministral code/agentic exclusion are conservative judgments in the absence of stronger task evidence.
+- Mistral: Large 4 and Small 4 documentation supports general reasoning, structured output, tools and Q&A. I assign balanced tiers, not global frontier equivalence. Small agentic tier 1 and Ministral code/agentic exclusion are conservative judgments in the absence of stronger task evidence.
 - DeepSeek: official capability and release documentation supports reasoning, tool calls and long-horizon work; both are balanced candidates here. V4 Pro is the provider flagship, but that alone does not establish global frontier eligibility. There is no fabricated third/small model.
 - Together: hosted Qwen4 Max and Qwen3.8 Flash pages contain capability descriptions and provider-reported benchmarks. Max receives frontier consideration only for code/agentic; general tasks remain balanced. Qwen3.5 9B is an economy candidate and excluded from multi-step agentic replacement. Host tier coverage is scoped to these Qwen examples, not a claim to catalogue every Together model.
 

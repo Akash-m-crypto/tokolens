@@ -1,6 +1,6 @@
 # TokoLens by Meterline
 
-TokoLens is an independent LLM API cost audit for technical founders and engineering leads. It compares manually entered workloads against sourced pricing and task tiers, then saves a report with a verdict, an incremental savings chart and expandable evidence.
+I am building TokoLens as an independent LLM API cost audit for technical founders and engineering leads. It compares manually entered workloads against sourced pricing and task tiers, then saves a report with a verdict, an incremental savings chart and expandable evidence.
 
 ## Current status
 
@@ -18,17 +18,17 @@ For durable deployment, create a Postgres database, execute `db/schema.sql`, and
 
 ## Decisions
 
-1. Next.js with TypeScript keeps UI, server validation and reports in one application.
-2. Deterministic calculations precede AI intake so the app can work independently of an LLM.
-3. Sourced prices and explicit task-tier judgments replace brand-wide rankings; unverified discounts receive zero savings. Input scope is capped at 100,000 input and 16,000 output tokens/request until long-context pricing is supported.
-4. Reports freeze inputs and pricing evidence rather than changing silently with catalogue updates.
-5. Local files make the first slice usable without accounts; a Postgres adapter provides the production storage path. This is explicitly a development fallback.
+1. I chose Next.js with TypeScript because it keeps UI, server validation and reports in one application.
+2. I implemented deterministic calculations before AI intake so the app can work independently of an LLM.
+3. I use sourced prices and explicit task-tier judgments instead of brand-wide rankings; unverified discounts receive zero savings. Input scope is capped at 100,000 input and 16,000 output tokens/request until long-context pricing is supported.
+4. I preserve inputs and pricing evidence in saved snapshots so catalogue updates do not silently change shared reports.
+5. I use local files for development without accounts and a Postgres adapter for production storage. This is explicitly a development fallback.
 
 ## Submission assets — pending
 
 - Live URL: not deployed.
 - Demo video: not recorded.
 - Screenshots: capture at least three after browser validation.
-- Validation: lint, type-check, 27 unit/regression tests, production build and production HTTP report creation/reload checks passed on 2026-12-15 via direct Node entrypoints. Arpit manually confirmed draft persistence in the baseline milestone. New-dashboard visual checks, real database integration and remote CI remain unverified.
+- Validation: lint, type-check, 27 unit/regression tests, production build and production HTTP report creation/reload checks passed on 2026-12-15 via direct Node entrypoints. I manually confirmed draft persistence in the baseline milestone. New-dashboard visual checks, real database integration and remote CI remain unverified.
 
 See BUILD_LOG.md for actual progress and TESTS.md for the current test inventory.

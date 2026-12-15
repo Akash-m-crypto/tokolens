@@ -1,12 +1,15 @@
-# Customer conversations — not yet conducted
+# Customer conversations — pending
 
-Three real 10–15 minute conversations are required. Each final entry must be 150–300 words and include initials/name, role, company stage, approximate LLM API spend, at least three accurate direct quotes, the most surprising finding and its actual product impact.
+I have not conducted the three required conversations yet. I plan to speak with developers, founders or engineering leads who pay for LLM APIs for approximately 10–15 minutes each.
 
-Suggested questions:
+For each conversation, I will write 150–300 words covering the participant's name or initials, role, company stage, approximate API spend, at least three accurate direct quotes, the most surprising finding and the resulting product change.
+
+My interview questions are:
+
 - What prompted your last model or API-cost decision?
 - Which usage figures can you find easily, and which are difficult?
 - What would make a savings estimate trustworthy?
 - What prevents you from evaluating cheaper models, caching or batch processing?
-- Would workload volumes in a public report be acceptable to share internally or externally?
+- Would a public report showing workload volumes be acceptable to share?
 
-Record actual answers with permission. No placeholder participant identities or fabricated quotes.
+I will record actual answers with permission. I have not added placeholder identities or invented quotes.

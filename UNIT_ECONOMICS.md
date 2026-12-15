@@ -1,10 +1,12 @@
-# Unit economics — working outline
+# Unit economics — working draft
 
-Complete 300–700 words. Meterline is fictional: contract size, margin and conversion assumptions must be stated as assumptions, not facts.
+I will model Meterline's economics using explicitly labelled assumptions because Meterline is fictional. Contract size, margin and conversion figures will not be presented as observed business results.
 
-Customers = qualified reports × call-booking rate × close rate.
-ARR = customers × annual contract value.
-Annual gross profit = ARR × gross margin.
-Channel CAC = attributable acquisition expense, including explicit labour assumptions, / acquired customers.
+My calculation structure is:
 
-Show channel-by-channel CAC, report-to-call-to-customer rates, break-even sensitivity and what would be required to reach $1M ARR in 18 months. No invented traction or interviews.
+- Customers = qualified reports × call-booking rate × close rate.
+- ARR = customers × annual contract value.
+- Annual gross profit = ARR × gross margin.
+- Channel CAC = attributable acquisition expense, including an explicit labour assumption, divided by acquired customers.
+
+I still need to complete the required 300–700 words with channel-level acquisition costs, conversion assumptions, break-even sensitivity and the conditions needed to reach $1M ARR within 18 months. I have not measured traction or conducted the required interviews yet.
