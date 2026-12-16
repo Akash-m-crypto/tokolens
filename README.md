@@ -33,8 +33,8 @@ For durable deployment, create a Postgres database, execute `db/schema.sql`, and
 
 See BUILD_LOG.md for actual progress and TESTS.md for the current test inventory.
 
-## Day 2 setup and walkthrough
+## Day 2 implementation
 
-I use Gemini 3.5 Flash-Lite only to extract fields. I require review before calculation and keep manual input available on failure. Live intake requires server-only DATABASE_URL, GEMINI_API_KEY and RATE_LIMIT_SECRET; `node scripts/init-local-env.cjs` creates ignored local settings with a random HMAC secret. Follow SETUP.md for the Supabase Session pooler, SQL schema and eventual Vercel configuration. DAY_2_IMPLEMENTATION.md explains each new function and its trade-offs. PROMPTS.md is exported from the actual prompt/schema definitions.
+I use Gemini 3.5 Flash-Lite only to extract fields. I require review before calculation and keep manual input available on failure. Live intake requires server-only DATABASE_URL, GEMINI_API_KEY and RATE_LIMIT_SECRET. SETUP.md records service status and configuration requirements. DAY_2_IMPLEMENTATION.md explains each new function and its trade-offs. PROMPTS.md is exported from the actual prompt/schema definitions.
 
-Free-only constraint: I created the Supabase project at its quoted $0/month, applied the schema and verified serial SQL limit/report assertions with test writes rolled back. I keep GEMINI_FREE_TIER_CONFIRMED=false until I verify that the key's Google project has billing disabled and free quota. No paid fallback is used. The final Day 2 suite has 41 passing tests plus lint/type-check/build; local app-to-database and live Gemini verification remain pending private configuration.
+Free-only constraint: I created the Supabase project at its quoted $0/month, applied the schema and verified serial SQL limit/report assertions with test writes rolled back. I keep GEMINI_FREE_TIER_CONFIRMED=false until I verify that the key's Google project has billing disabled and free quota. No paid fallback is used. The current suite has 44 passing tests, with lint/type-check/build passing. Hosted report persistence is verified; live Gemini intake remains unverified.

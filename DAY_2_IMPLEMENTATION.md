@@ -31,7 +31,7 @@ I deliberately use a conservative $0.48 reservation for each attempted intake ca
 
 My rate limits are three requests per minute and ten per UTC day per hashed identity. Existing deployments outside Vercel share one bucket until a trusted proxy adapter is configured. Changing the HMAC secret must be deliberate because it changes identity buckets, while the global budget is unchanged.
 
-I have not claimed a live provider call, applied Supabase migration or working Vercel deployment until those operations are actually verified. Mocked provider tests check control flow and response handling, not provider availability or SQL concurrency.
+Supabase setup and hosted report persistence are verified. Live Gemini calls and Vercel deployment remain pending. Mocked provider tests check control flow and response handling, not provider availability or SQL concurrency.
 
 ## Verified hosted setup
 
@@ -39,8 +39,6 @@ I created the Supabase project at its quoted $0/month and applied `create_report
 
 I added `GEMINI_FREE_TIER_CONFIRMED`, default false, after choosing free resources only. Both the intake route and provider adapter stop without that acknowledgement. It records my confirmation of a billing-disabled Google project; it cannot turn a billed key into a free key. No paid fallback is implemented.
 
-## Diagnosing the first local database save failure
+## Safe database diagnostics
 
-The app loaded but `/api/reports` returned 503. I added `databaseDiagnostic()` to classify allowlisted database/network/TLS codes without printing driver messages, query values or connection URIs. The report route now logs that safe code while preserving its generic public error.
-
-I added `scripts/check-database.cjs` as a read-only local diagnostic. It loads ignored settings, checks structural connection fields, attempts `SELECT 1` and counts the three expected tables. It does not print the password or URI, modify the database or invoke Gemini. Tests cover known codes, nested causes and rejection of arbitrary strings that could contain credentials. The underlying local connection failure is not marked fixed until the diagnostic runs successfully in the user's normal terminal.
+I added `databaseDiagnostic()` to classify allowlisted database/network/TLS codes without exposing driver messages, queries or connection strings. The report route logs only this safe code and retains its generic public error. A read-only diagnostic verifies connectivity and required tables without printing credentials. Three tests cover known codes, nested causes and rejection of arbitrary secret-bearing strings.

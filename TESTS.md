@@ -21,7 +21,7 @@ These are test sources, not proof of passing checks. The structured validation t
 
 `tests/draft-storage.test.ts` covers restoring prior values, preserving the last valid draft during incomplete numeric edits, recovering from malformed/incompatible data, and blocked storage access.
 
-Validation on 2026-12-15: lint, TypeScript, all 14 tests across two files, and the production build passed using the installed tools' Node entrypoints. npm script dispatch from the managed shell could not find the eslint shim; direct execution succeeded. No browser or production database validation has been completed.
+Validation on 2026-12-15: lint, TypeScript, all 14 tests across two files, and the production build passed using the installed tools' Node entrypoints. No browser or production database validation has been completed.
 
 ## Optimisation tests
 
@@ -73,6 +73,6 @@ Production HTTP fallback checks also passed with credentials absent: the manual 
 
 Free-only continuation: a fourteenth intake test proves the provider is never invoked without `GEMINI_FREE_TIER_CONFIRMED=true`. The final suite now has 41 passing tests, with lint/type-check/build passing. Supabase project creation and schema application succeeded; serial SQL assertions verified ten budget admissions plus an eleventh refusal, three minute-limit admissions plus a fourth refusal, and report round-trip. Every test write was rolled back and all three tables were confirmed empty afterward. These are real SQL tests through the connector, not local application connectivity or parallel concurrency tests. Live Gemini extraction is still pending; no model call has been made.
 
-`tests/database-diagnostics.test.ts` adds three cases for known-code classification, nested network causes and exclusion of arbitrary potentially secret-bearing codes/messages. The suite now has 44 passing tests. This validates redaction, not a fix for the user's connection failure.
+`tests/database-diagnostics.test.ts` adds three cases for known-code classification, nested network causes and exclusion of arbitrary potentially secret-bearing codes/messages. The suite now has 44 passing tests. These cases validate safe error reporting.
 
-Subsequent integration verification on 2026-12-16: the local SSL diagnostic passed and found 3/3 required tables. The running app returned 201 for two report creations and 200 on their report routes. Independent Supabase SQL confirmed both report snapshots with baseline $480/month and optimised estimate $14.64/month. This establishes local app-to-hosted-database persistence for this path. Gemini generation, concurrent admission and the AI-review UI are still unverified.
+Integration verification on 2026-12-16: hosted report creation and retrieval passed through the app, with independent SQL confirming the saved snapshots ($480/month baseline and $14.64/month optimised estimate). Live Gemini generation, concurrent admission and AI-review UI verification remain pending.
