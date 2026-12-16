@@ -16,6 +16,10 @@ My remaining setup is the local pooled connection and a Gemini key from a projec
 4. Run `node scripts/init-local-env.cjs` once. It creates `.env.local` without overwriting an existing file and generates the rate-limit HMAC secret without printing it.
 5. Put the real pooled URI in `DATABASE_URL`. Substitute the password locally and URL-encode reserved characters in the password component. Do not paste the URI, password or keys into chat, Git commits or screenshots.
 
+## Database troubleshooting
+
+For a database connection failure, I run `node scripts/check-database.cjs` from the project directory in my normal terminal. I share only its safe output, not the URI or password. The report endpoint also prints an allowlisted failure code to the development terminal.
+
 ## Gemini
 
 Create a dedicated Gemini key through https://aistudio.google.com/api-keys and put it in `GEMINI_API_KEY` in `.env.local`. Check that this account can access `gemini-3.5-flash-lite`. Restart the dev server after editing environment variables.

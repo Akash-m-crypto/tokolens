@@ -38,3 +38,9 @@ I have not claimed a live provider call, applied Supabase migration or working V
 I created the Supabase project at its quoted $0/month and applied `create_reports_and_intake_protections`. Budget admission limits, rate admission limits and a report round-trip were checked in a real database transaction and rolled back. This is serial SQL verification, not a concurrent application integration test. The three tables intentionally have RLS and no anonymous policies; the security advisor reported only the expected INFO notices.
 
 I added `GEMINI_FREE_TIER_CONFIRMED`, default false, after choosing free resources only. Both the intake route and provider adapter stop without that acknowledgement. It records my confirmation of a billing-disabled Google project; it cannot turn a billed key into a free key. No paid fallback is implemented.
+
+## Diagnosing the first local database save failure
+
+The app loaded but `/api/reports` returned 503. I added `databaseDiagnostic()` to classify allowlisted database/network/TLS codes without printing driver messages, query values or connection URIs. The report route now logs that safe code while preserving its generic public error.
+
+I added `scripts/check-database.cjs` as a read-only local diagnostic. It loads ignored settings, checks structural connection fields, attempts `SELECT 1` and counts the three expected tables. It does not print the password or URI, modify the database or invoke Gemini. Tests cover known codes, nested causes and rejection of arbitrary strings that could contain credentials. The underlying local connection failure is not marked fixed until the diagnostic runs successfully in the user's normal terminal.
