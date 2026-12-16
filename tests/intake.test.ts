@@ -1,0 +1,64 @@
+import { afterEach, expect,it,vi } from 'vitest';
+import { validateIntakeOutput,toReviewWorkloads } from '../lib/intake-schema';
+import { inputSchema } from '../lib/schema';
+import { runIntake } from '../lib/intake-service';
+import { intakeIdentity,intakePolicy } from '../lib/intake-budget';
+import { generateIntake } from '../lib/gemini-intake';
+const line={modelId:'gemini-4-carbon',requests:40000,inputTokens:1500,outputTokens:300,task:'chat',quality:'good enough is fine',repeatedPrefixPercent:0,delayTolerantPercent:0,existingDiscountPercent:0,inferred:['quality','repeatedPrefixPercent','delayTolerantPercent','existingDiscountPercent']};
+const output=JSON.stringify({workloads:[line]});
+afterEach(()=>vi.unstubAllEnvs());
+it('validates structured intake while retaining inferred field labels',()=>{
+  const result=validateIntakeOutput(output);expect(result.workloads[0].requests).toBe(40000);expect(result.workloads[0].inferred).toContain('quality');
+});
+it('keeps unknown counts blank instead of creating a zero-cost workload',()=>{
+  const result=validateIntakeOutput(JSON.stringify({workloads:[{...line,modelId:null,requests:null,inputTokens:null}]}));
+  const review=toReviewWorkloads(result);expect(review[0].modelId).toBe('');expect(Number.isNaN(review[0].requests)).toBe(true);expect(inputSchema.safeParse({workloads:review}).success).toBe(false);
+});
+it('rejects invalid JSON, unsupported models, unknown fields and numeric strings',()=>{
+  expect(()=>validateIntakeOutput('{')).toThrow();
+  for(const patch of [{modelId:'made-up-model'},{requests:'40k'},{hallucinationAudit:'bad'},{inputTokens:-1}])expect(()=>validateIntakeOutput(JSON.stringify({workloads:[{...line,...patch}]}))).toThrow();
+});
+it('rejects unknown values falsely marked inferred and excessive workload counts',()=>{
+  expect(()=>validateIntakeOutput(JSON.stringify({workloads:[{...line,requests:null,inferred:['requests']}]}))).toThrow();
+  expect(()=>validateIntakeOutput(JSON.stringify({workloads:Array(4).fill(line)}))).toThrow();
+});
+it('does not call the provider before a reservation succeeds',async()=>{
+  const reserve=vi.fn().mockRejectedValue(new Error('Budget full'));const generate=vi.fn();
+  await expect(runIntake({description:'40k monthly support requests'}, {reserve,generate})).rejects.toThrow('Budget full');expect(generate).not.toHaveBeenCalled();
+});
+it('validates input before budget or provider work',async()=>{
+  const reserve=vi.fn();const generate=vi.fn();await expect(runIntake({description:'x'.repeat(3001)},{reserve,generate})).rejects.toThrow();expect(reserve).not.toHaveBeenCalled();expect(generate).not.toHaveBeenCalled();
+});
+it('makes a single reservation and generation without retries on malformed output',async()=>{
+  const reserve=vi.fn().mockResolvedValue(undefined);const generate=vi.fn().mockResolvedValue('not JSON');
+  await expect(runIntake({description:'40k monthly support requests'},{reserve,generate})).rejects.toThrow();expect(reserve).toHaveBeenCalledTimes(1);expect(generate).toHaveBeenCalledTimes(1);
+});
+it('returns review data rather than calculating costs',async()=>{
+  const result=await runIntake({description:'40k monthly support requests'},{reserve:async()=>{},generate:async()=>output});expect(result).toHaveProperty('workloads');expect(result).not.toHaveProperty('monthlyCost');
+});
+it('uses a conservative full-context budget bound below five dollars',()=>{
+  const worst=(1048576*.3+65536*2.5)/1e6;
+  expect(intakePolicy.reservationMicroUsd/1e6).toBeGreaterThan(worst);
+  const calls=Math.floor(intakePolicy.dailyMicroUsd/intakePolicy.reservationMicroUsd);
+  expect(calls).toBe(10);expect(calls*worst).toBeLessThan(5);
+});
+it('hashes identities and ignores spoofed proxy headers outside Vercel',()=>{
+  vi.stubEnv('RATE_LIMIT_SECRET','test-secret-only-32-characters-long');vi.stubEnv('VERCEL','');
+  const a=intakeIdentity(new Request('http://localhost',{headers:{'x-vercel-forwarded-for':'1.1.1.1'}}));
+  const b=intakeIdentity(new Request('http://localhost',{headers:{'x-vercel-forwarded-for':'8.8.8.8'}}));expect(a).toBe(b);expect(a).toMatch(/^[0-9a-f]{64}$/);
+});
+it('requires a configured identity secret',()=>{
+  vi.stubEnv('RATE_LIMIT_SECRET','');expect(()=>intakeIdentity(new Request('http://localhost'))).toThrow('unavailable');
+});
+it('sends bounded structured Gemini requests and returns only visible text',async()=>{
+  vi.stubEnv('GEMINI_API_KEY','unit-test-not-a-real-key');
+  const fetcher=vi.fn().mockResolvedValue(new Response(JSON.stringify({candidates:[{finishReason:'STOP',content:{parts:[{thought:true,text:'ignore'},{text:output}]}}]})));
+  expect(await generateIntake('40k support chats',fetcher)).toBe(output);
+  const init=fetcher.mock.calls[0][1];const body=JSON.parse(init.body);
+  expect(body.generationConfig.maxOutputTokens).toBe(4096);expect(body.generationConfig.responseMimeType).toBe('application/json');expect(body.tools).toBeUndefined();expect(init.signal).toBeInstanceOf(AbortSignal);
+});
+it('rejects provider errors and truncated output without returning partial fields',async()=>{
+  vi.stubEnv('GEMINI_API_KEY','unit-test-not-a-real-key');
+  await expect(generateIntake('support chats',vi.fn().mockResolvedValue(new Response('{}',{status:429})))).rejects.toThrow('could not complete');
+  await expect(generateIntake('support chats',vi.fn().mockResolvedValue(new Response(JSON.stringify({candidates:[{finishReason:'MAX_TOKENS',content:{parts:[{text:'{'}]}}]}))))).rejects.toThrow('Incomplete');
+});

@@ -26,7 +26,9 @@ Next.js and TypeScript share types across forms and server code and support repo
 
 The deterministic optimiser retains the baseline engine for old reports and attaches an optional optimisation snapshot to new reports. Task thresholds filter candidates; retaining the current model remains a reference option. Each candidate accounts for its own cache reads/writes and disjoint batch traffic. Routing compares an easy-model share with retained original-model traffic. Report chart contributions telescope from baseline to final cost, including any negative model-change contribution. Meterline is shown separately and is not stacked onto existing contract discounts. Historical baseline-only reports remain unchanged.
 
-No LLM calls exist yet. Future intake must enforce length limits, timeouts, output bounds, per-IP durable rate limits and atomic worst-case budget reservation before each request. Fail closed when budget accounting is unavailable; manual calculations remain available. Do not deploy the intake endpoint before this exists.
+The intake endpoint enforces length limits, timeouts, output bounds, shared rate counters and a worst-case reservation before generation. Missing settings or unavailable protection storage disable AI intake; manual calculations remain available. A live request has not yet been verified.
+
+Day 2 implementation: I added a Gemini endpoint with a 3,000-character description limit, generated JSON schema, 4,096-token output setting and 20-second timeout. I validate output again and require editable review before invoking the deterministic report pipeline. The Postgres transaction atomically admits rate counters and a $0.48 global budget reservation. UTC limits are three calls/minute and ten/day per hashed identity, with at most ten globally under the conservative $5 ledger. I retain reservations for uncertain failures. This code has automated coverage; live database and provider verification remain pending.
 
 ## 10,000 reports/day
 

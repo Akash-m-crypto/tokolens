@@ -45,4 +45,28 @@ Validation on 2026-12-15: lint, TypeScript, all 14 tests across two files, and t
 
 All 27 unit/regression tests, lint, type-check and production build passed on 2026-12-15 after the optimisation changes. `tests/http-smoke.cjs` additionally checks the production home, invalid-input response, report creation, exact rendered sample figures, saved-report reload and missing-report response. Run `npm run build`, start `npm run start -- -p 3100` in another terminal, then run `npm run test:smoke`; it creates a local test report. Production HTTP checks passed; this is not visual/browser automation.
 
-Pending: real database integration, visual/browser checks for the new dashboard and actual AI-output validation. The existing draft schema tests do not replace tests for an implemented LLM intake endpoint.
+Pending after the optimisation milestone: real database integration, visual/browser checks and live extraction. Day 2 adds mocked intake-output validation below; that still does not establish live provider availability.
+
+## Day 2 intake tests
+
+`tests/intake.test.ts` adds 13 cases, run with `npm test`:
+
+- Structured extraction retains inferred labels.
+- Unknown counts remain blank and cannot become a valid zero-cost input.
+- Invalid JSON, invented models, extra fields and numeric strings are rejected.
+- Contradictory inferred/null values and excess workloads are rejected.
+- Reservation failure prevents provider calls.
+- Invalid descriptions are rejected before reservation or generation.
+- Invalid provider output does not trigger retries or a second reservation.
+- Extraction returns review data rather than calculated costs.
+- Conservative model-limit reservation bounds admitted cost below $5.
+- HMAC identities ignore spoofed proxy headers outside Vercel.
+- Missing identity secrets disable intake.
+- Mocked Gemini requests enforce JSON/schema/output/timeout settings and filter thought text.
+- Provider errors and truncated responses are rejected.
+
+These mocked tests validate application behaviour, not live Gemini availability or Postgres concurrency. Actual Supabase schema execution, simultaneous budget admission, live extraction and browser review remain pending service setup.
+
+Day 2 final checks: lint, type-check, all 40 tests and production build passed. Setup scripts successfully generated ignored local settings and exported the exact prompt/schema. Subsequent review-state edits were checked with lint, type-check and build. No live Gemini request was made.
+
+Production HTTP fallback checks also passed with credentials absent: the manual report smoke suite still works, and `/api/intake` returns 503 without invoking a provider. Git confirmed `.env.local` is ignored. Supabase project creation, real SQL concurrency and live Gemini extraction remain pending configuration.

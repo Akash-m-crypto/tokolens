@@ -4,7 +4,7 @@ I am building TokoLens as an independent LLM API cost audit for technical founde
 
 ## Current status
 
-Optimisation milestone, not a complete assignment submission. Nineteen models cover six providers; DeepSeek has only two distinct current models, an explicit exception to the requested three per provider. Replacement, caching, batch, routing and an illustrative Meterline offer are calculated deterministically. Task tiers and token volumes are planning assumptions, not proof of replacement quality. AI intake, email, lead capture, abuse controls, social previews and production deployment remain outstanding.
+This is a working assignment in progress. Nineteen models cover six providers; DeepSeek has only two distinct current models, an explicit exception to the requested three per provider. Replacement, caching, batch, routing and an illustrative Meterline offer are calculated deterministically. Task tiers and token volumes are planning assumptions, not proof of replacement quality. AI intake, review and conservative intake protections are implemented with automated coverage, pending live service verification. Email, lead capture/protection, social previews and production deployment remain outstanding.
 
 ## Quick start
 
@@ -12,7 +12,7 @@ Use Node.js 24 and npm. Run `npm ci`, `npm run dev`, then open http://localhost:
 
 Validation: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
 
-No environment variables or LLM keys are required for the local baseline preview. Reports are stored in `.data/reports` and draft inputs in browser localStorage. Local report URLs are not internet-shareable.
+No service credentials are required for manual local reports. Reports are stored in `.data/reports` and draft inputs in browser localStorage. AI intake now has a server endpoint, validation, review and conservative shared spending controls, but live service verification remains pending. Local report URLs are not internet-shareable.
 
 For durable deployment, create a Postgres database, execute `db/schema.sql`, and set server-only `DATABASE_URL` using `.env.example`. Import the repository into Vercel using the Next.js preset and set DATABASE_URL there. Local file persistence deliberately refuses writes on Vercel. Database integration has not yet been exercised against a live database.
 
@@ -32,3 +32,7 @@ For durable deployment, create a Postgres database, execute `db/schema.sql`, and
 - Validation: lint, type-check, 27 unit/regression tests, production build and production HTTP report creation/reload checks passed on 2026-12-15 via direct Node entrypoints. I manually confirmed draft persistence in the baseline milestone. New-dashboard visual checks, real database integration and remote CI remain unverified.
 
 See BUILD_LOG.md for actual progress and TESTS.md for the current test inventory.
+
+## Day 2 setup and walkthrough
+
+I use Gemini 3.5 Flash-Lite only to extract fields. I require review before calculation and keep manual input available on failure. Live intake requires server-only DATABASE_URL, GEMINI_API_KEY and RATE_LIMIT_SECRET; `node scripts/init-local-env.cjs` creates ignored local settings with a random HMAC secret. Follow SETUP.md for the Supabase Session pooler, SQL schema and eventual Vercel configuration. DAY_2_IMPLEMENTATION.md explains each new function and its trade-offs. PROMPTS.md is exported from the actual prompt/schema definitions.

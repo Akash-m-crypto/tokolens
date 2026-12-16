@@ -1,4 +1,4 @@
-import WorkloadForm from './workload-form';
+import WorkloadForm from './intake-entry';
 import { storageMode } from '../lib/storage';
 export default function Home() {
   return <main><section className="intro"><p className="eyebrow">A CLEARER LOOK AT YOUR API SPEND</p><h1>Understand your LLM bill.<br/><em>Know what to change.</em></h1><p className="lede">Start with your workload. Find potential savings, with every assumption in view.</p><p className="quiet">No login. No API keys needed from you.</p></section><WorkloadForm storage={storageMode()}/><section className="faq"><h2>A few things worth knowing</h2><details><summary>How accurate is this?</summary><p>This estimates paid text-token costs and compatible savings scenarios from your figures and documented task tiers. Model quality must be validated on your workload. Inspect the assumptions and sources on your report.</p></details><details><summary>Is my data stored?</summary><p>Your draft stays in this browser. Generating a report saves its structured usage and pricing snapshot. Anyone with the report link can view it. Do not enter personal or confidential information.</p></details></section></main>;

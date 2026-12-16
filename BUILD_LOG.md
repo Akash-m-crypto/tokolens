@@ -10,3 +10,12 @@
 Validation recorded today: lint, type-check, 27 unit/regression tests, production build and HTTP report-creation/reload checks passed through direct Node entrypoints in the development environment. Those checks do not establish that production database integration or remote CI works. My manual baseline checks confirmed $480/month at 40,000 requests and $148.14/month at 12,345 requests with the supplied token counts.
 
 I will record later days as the work happens and fill in my actual hours before submission.
+
+## Day 2 — 2026-12-16
+**Hours worked:** To be filled in from my actual time spent.
+**Shipped today:** I added Gemini intake orchestration, nullable output validation, inferred-field labels, editable form prefill and explicit review before costing. I added shared Postgres rate/budget accounting and a safe manual fallback. I prepared a Supabase schema, ignored local settings and a full prompt/schema exporter. I connected Supabase in ChatGPT; project creation and migration execution have not yet been verified.
+**Learned:** Missing token counts must remain unknown rather than becoming zero. Provider JSON output still needs server validation. A reservation must precede generation, and uncertain failures must retain the reservation. The installed Postgres.js runtime and Supabase documentation exposed a transaction-pooler/pipelining caveat, so I selected the Session pooler for this implementation.
+**Stuck on:** I still need to choose the Supabase organisation, create/configure the project, apply its schema and set local DATABASE_URL and GEMINI_API_KEY. The connection was confirmed and its tools became available later in the session. Account inspection found one organisation and no projects; I have not created a project or incurred a quoted charge. Live Gemini calls, SQL concurrency and the review UI remain unverified.
+**Tomorrow:** After service setup, I plan to verify the complete description-to-report flow, production persistence and abuse behaviour, then proceed toward email, sharing previews and Vercel deployment. I will revise this plan as today's work continues.
+
+Final Day 2 checkpoint: lint, type-check, 40 tests and production build passed. Review-state edits passed lint/type-check/build again. HTTP checks confirmed manual report creation/reload and a safe 503 from intake without credentials. The local settings file is ignored by Git. I have not marked live integrations or the full day's goals complete.

@@ -1,11 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import postgres from 'postgres';
+import { database as sql } from './database';
 import type { Baseline } from './engine';
 import type { Optimisation } from './optimise';
 export type SavedReport = Baseline & { id: string; createdAt: string; optimisation?: Optimisation };
-const sql = process.env.DATABASE_URL ? postgres(process.env.DATABASE_URL, { max: 3, prepare: false }) : null;
 const directory = path.join(process.cwd(), '.data', 'reports');
 export function storageMode() { return sql ? 'database' : 'local'; }
 export async function saveReport(baseline: Baseline & { optimisation?: Optimisation }): Promise<SavedReport> {
