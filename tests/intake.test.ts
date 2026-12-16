@@ -4,10 +4,10 @@ import { inputSchema } from '../lib/schema';
 import { IntakeOutputInvalid,runIntake } from '../lib/intake-service';
 import { intakeJsonSchema } from '../lib/intake-prompt';
 import { intakeIdentity,intakePolicy } from '../lib/intake-budget';
-import { generateIntake } from '../lib/gemini-intake';
+import { generateIntake,rejectedGeminiRequest } from '../lib/gemini-intake';
 const line={modelId:'gemini-4-carbon',requests:40000,inputTokens:1500,outputTokens:300,task:'chat',quality:'good enough is fine',repeatedPrefixPercent:0,delayTolerantPercent:0,existingDiscountPercent:0,inferred:['quality','repeatedPrefixPercent','delayTolerantPercent','existingDiscountPercent']};
 const output=JSON.stringify({workloads:[line]});
-afterEach(()=>vi.unstubAllEnvs());
+afterEach(()=>{vi.unstubAllEnvs();vi.restoreAllMocks();});
 it('validates structured intake while retaining inferred field labels',()=>{
   const result=validateIntakeOutput(output);expect(result.workloads[0].requests).toBe(40000);expect(result.workloads[0].inferred).toContain('quality');
 });
@@ -76,8 +76,21 @@ it('sends bounded structured Gemini requests and returns only visible text',asyn
 it('rejects provider errors and truncated output without returning partial fields',async()=>{
   vi.stubEnv('GEMINI_FREE_TIER_CONFIRMED','true');
   vi.stubEnv('GEMINI_API_KEY','unit-test-not-a-real-key');
-  await expect(generateIntake('support chats',vi.fn().mockResolvedValue(new Response('{}',{status:429})))).rejects.toThrow('could not complete');
+  vi.spyOn(console,'error').mockImplementation(()=>{});
+  await expect(generateIntake('support chats',vi.fn().mockResolvedValue(new Response('{}',{status:429})))).rejects.toThrow('free quota');
   await expect(generateIntake('support chats',vi.fn().mockResolvedValue(new Response(JSON.stringify({candidates:[{finishReason:'MAX_TOKENS',content:{parts:[{text:'{'}]}}]}))))).rejects.toThrow('Incomplete');
+});
+it('reports safe provider status and reason without leaking messages or unknown details',async()=>{
+  const log=vi.spyOn(console,'error').mockImplementation(()=>{});
+  await expect(rejectedGeminiRequest(new Response(JSON.stringify({error:{status:'INVALID_ARGUMENT',message:'secret-key-and-description',details:[{reason:'secret-reason'},{reason:'API_KEY_INVALID'}]}}),{status:400}))).rejects.toThrow('rejected the extraction request');
+  expect(log).toHaveBeenCalledWith('[intake] Gemini request rejected:',{httpStatus:400,status:'INVALID_ARGUMENT',reason:'API_KEY_INVALID'});
+  expect(JSON.stringify(log.mock.calls)).not.toContain('secret');
+});
+it('keeps non-JSON provider errors safe and distinguishes missing models from access failures',async()=>{
+  const log=vi.spyOn(console,'error').mockImplementation(()=>{});
+  await expect(rejectedGeminiRequest(new Response('private HTML',{status:403}))).rejects.toThrow('denied API access');
+  await expect(rejectedGeminiRequest(new Response('{}',{status:404}))).rejects.toThrow('model or endpoint');
+  expect(JSON.stringify(log.mock.calls)).not.toContain('private HTML');
 });
 it('does not invoke Gemini without the explicit free-tier setup acknowledgement',async()=>{
   vi.stubEnv('GEMINI_API_KEY','unit-test-not-a-real-key');vi.stubEnv('GEMINI_FREE_TIER_CONFIRMED','false');
