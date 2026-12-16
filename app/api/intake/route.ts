@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { ZodError } from 'zod';
 import { generateIntake } from '../../../lib/gemini-intake';
 import { intakeIdentity, IntakeUnavailable, reserveIntakeAllowance } from '../../../lib/intake-budget';
-import { runIntake } from '../../../lib/intake-service';
+import { IntakeOutputInvalid, runIntake } from '../../../lib/intake-service';
 export const runtime='nodejs';
 export async function POST(request:Request) {
   try {
@@ -15,7 +15,11 @@ export async function POST(request:Request) {
     return NextResponse.json(result,{headers:{'Cache-Control':'no-store'}});
   } catch(error) {
     if (error instanceof IntakeUnavailable) return NextResponse.json({error:error.message},{status:error.status,headers:{'Cache-Control':'no-store'}});
-    if (error instanceof ZodError) return NextResponse.json({error:'The description or AI result could not be validated. Please use the manual form.'},{status:422});
+    if (error instanceof IntakeOutputInvalid) {
+      console.error('[intake] output validation failed:',error.issues);
+      return NextResponse.json({error:error.message},{status:502,headers:{'Cache-Control':'no-store'}});
+    }
+    if (error instanceof ZodError) return NextResponse.json({error:'Enter a description between 10 and 3,000 characters.'},{status:422,headers:{'Cache-Control':'no-store'}});
     return NextResponse.json({error:'AI intake could not complete. Your manual form is still available.'},{status:502});
   }
 }

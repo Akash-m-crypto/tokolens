@@ -5,7 +5,7 @@ export const intakeFields = ['modelId','requests','inputTokens','outputTokens','
 export type IntakeField = typeof intakeFields[number];
 const percentage = z.number().min(0).max(100).nullable();
 export const extractedLineSchema = z.object({
-  modelId: z.string().refine(id => models.some(model=>model.id===id), 'Unsupported model').nullable(),
+  modelId: z.enum(models.map(model=>model.id) as [string,...string[]]).nullable(),
   requests: z.number().int().min(0).max(100_000_000).nullable(),
   inputTokens: z.number().int().min(0).max(100_000).nullable(),
   outputTokens: z.number().int().min(0).max(16_000).nullable(),

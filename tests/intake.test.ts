@@ -1,7 +1,8 @@
 import { afterEach, expect,it,vi } from 'vitest';
 import { validateIntakeOutput,toReviewWorkloads } from '../lib/intake-schema';
 import { inputSchema } from '../lib/schema';
-import { runIntake } from '../lib/intake-service';
+import { IntakeOutputInvalid,runIntake } from '../lib/intake-service';
+import { intakeJsonSchema } from '../lib/intake-prompt';
 import { intakeIdentity,intakePolicy } from '../lib/intake-budget';
 import { generateIntake } from '../lib/gemini-intake';
 const line={modelId:'gemini-4-carbon',requests:40000,inputTokens:1500,outputTokens:300,task:'chat',quality:'good enough is fine',repeatedPrefixPercent:0,delayTolerantPercent:0,existingDiscountPercent:0,inferred:['quality','repeatedPrefixPercent','delayTolerantPercent','existingDiscountPercent']};
@@ -31,7 +32,21 @@ it('validates input before budget or provider work',async()=>{
 });
 it('makes a single reservation and generation without retries on malformed output',async()=>{
   const reserve=vi.fn().mockResolvedValue(undefined);const generate=vi.fn().mockResolvedValue('not JSON');
-  await expect(runIntake({description:'40k monthly support requests'},{reserve,generate})).rejects.toThrow();expect(reserve).toHaveBeenCalledTimes(1);expect(generate).toHaveBeenCalledTimes(1);
+  await expect(runIntake({description:'40k monthly support requests'},{reserve,generate})).rejects.toBeInstanceOf(IntakeOutputInvalid);expect(reserve).toHaveBeenCalledTimes(1);expect(generate).toHaveBeenCalledTimes(1);
+});
+it('sends catalogue model IDs as an enum in the provider schema',()=>{
+  const schema=JSON.stringify(intakeJsonSchema);
+  expect(schema).toContain('"enum":["gemini-4-carbon"');
+  expect(schema).not.toContain('"Unsupported model"');
+});
+it('allows known Claude model with ambiguous monthly volume to reach editable review',async()=>{
+  const result=await runIntake({description:'15M tokens of Claude Fable 5.2 for marketing, 15k input and 3k output per request'},{reserve:async()=>{},generate:async()=>JSON.stringify({workloads:[{...line,modelId:'claude-fable-5-2',requests:null,inputTokens:15000,outputTokens:3000}]})});
+  const review=toReviewWorkloads(result)[0];
+  expect(review.modelId).toBe('claude-fable-5-2');expect(Number.isNaN(review.requests)).toBe(true);expect(review.inputTokens).toBe(15000);
+});
+it('classifies fractional request output without leaking generated values',async()=>{
+  const result=runIntake({description:'Marketing token usage'},{reserve:async()=>{},generate:async()=>JSON.stringify({workloads:[{...line,requests:833.333}]})});
+  await expect(result).rejects.toMatchObject({issues:[{field:'workloads.0.requests',code:'invalid_type'}]});
 });
 it('returns review data rather than calculating costs',async()=>{
   const result=await runIntake({description:'40k monthly support requests'},{reserve:async()=>{},generate:async()=>output});expect(result).toHaveProperty('workloads');expect(result).not.toHaveProperty('monthlyCost');

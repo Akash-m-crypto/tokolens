@@ -42,3 +42,8 @@ I added `GEMINI_FREE_TIER_CONFIRMED`, default false, after choosing free resourc
 ## Safe database diagnostics
 
 I added `databaseDiagnostic()` to classify allowlisted database/network/TLS codes without exposing driver messages, queries or connection strings. The report route logs only this safe code and retains its generic public error. A read-only diagnostic verifies connectivity and required tables without printing credentials. Three tests cover known codes, nested causes and rejection of arbitrary secret-bearing strings.
+## Intake validation refinement
+
+I replaced the model-ID refinement with a JSON-schema enum so Gemini receives the same catalogue constraint that my server enforces. I clarified that monthly requests must be whole numbers and that ambiguous total-token usage remains unknown for review. `runIntake()` now distinguishes invalid generated output from invalid user input through `IntakeOutputInvalid`; the route returns a provider-result error and logs only schema-owned field paths and codes. I do not log descriptions or generated content, add retries or loosen validation. The original live 422 did not identify its failing field, so its exact cause remains unconfirmed until a new attempt is observed.
+
+Regression tests cover the provider enum, a known Claude model with unknown monthly volume, and fractional request rejection. The suite has 47 passing tests; lint and type-check passed. This is automated verification, not confirmation that the live extraction now succeeds.
