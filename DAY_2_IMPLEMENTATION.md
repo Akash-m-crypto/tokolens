@@ -32,3 +32,9 @@ I deliberately use a conservative $0.48 reservation for each attempted intake ca
 My rate limits are three requests per minute and ten per UTC day per hashed identity. Existing deployments outside Vercel share one bucket until a trusted proxy adapter is configured. Changing the HMAC secret must be deliberate because it changes identity buckets, while the global budget is unchanged.
 
 I have not claimed a live provider call, applied Supabase migration or working Vercel deployment until those operations are actually verified. Mocked provider tests check control flow and response handling, not provider availability or SQL concurrency.
+
+## Verified hosted setup
+
+I created the Supabase project at its quoted $0/month and applied `create_reports_and_intake_protections`. Budget admission limits, rate admission limits and a report round-trip were checked in a real database transaction and rolled back. This is serial SQL verification, not a concurrent application integration test. The three tables intentionally have RLS and no anonymous policies; the security advisor reported only the expected INFO notices.
+
+I added `GEMINI_FREE_TIER_CONFIRMED`, default false, after choosing free resources only. Both the intake route and provider adapter stop without that acknowledgement. It records my confirmation of a billing-disabled Google project; it cannot turn a billed key into a free key. No paid fallback is implemented.

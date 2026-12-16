@@ -6,7 +6,7 @@ import { runIntake } from '../../../lib/intake-service';
 export const runtime='nodejs';
 export async function POST(request:Request) {
   try {
-    if (!process.env.GEMINI_API_KEY) throw new IntakeUnavailable(503,'AI intake is unavailable. Please enter your workload manually.');
+    if (!process.env.GEMINI_API_KEY || process.env.GEMINI_FREE_TIER_CONFIRMED!=='true') throw new IntakeUnavailable(503,'AI intake is unavailable. Please enter your workload manually.');
     const text=await request.text();
     if (text.length>16000) return NextResponse.json({error:'Description is too long. Use up to 3,000 characters.'},{status:413});
     let input:unknown;

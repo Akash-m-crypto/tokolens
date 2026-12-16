@@ -51,6 +51,7 @@ it('requires a configured identity secret',()=>{
   vi.stubEnv('RATE_LIMIT_SECRET','');expect(()=>intakeIdentity(new Request('http://localhost'))).toThrow('unavailable');
 });
 it('sends bounded structured Gemini requests and returns only visible text',async()=>{
+  vi.stubEnv('GEMINI_FREE_TIER_CONFIRMED','true');
   vi.stubEnv('GEMINI_API_KEY','unit-test-not-a-real-key');
   const fetcher=vi.fn().mockResolvedValue(new Response(JSON.stringify({candidates:[{finishReason:'STOP',content:{parts:[{thought:true,text:'ignore'},{text:output}]}}]})));
   expect(await generateIntake('40k support chats',fetcher)).toBe(output);
@@ -58,7 +59,12 @@ it('sends bounded structured Gemini requests and returns only visible text',asyn
   expect(body.generationConfig.maxOutputTokens).toBe(4096);expect(body.generationConfig.responseMimeType).toBe('application/json');expect(body.tools).toBeUndefined();expect(init.signal).toBeInstanceOf(AbortSignal);
 });
 it('rejects provider errors and truncated output without returning partial fields',async()=>{
+  vi.stubEnv('GEMINI_FREE_TIER_CONFIRMED','true');
   vi.stubEnv('GEMINI_API_KEY','unit-test-not-a-real-key');
   await expect(generateIntake('support chats',vi.fn().mockResolvedValue(new Response('{}',{status:429})))).rejects.toThrow('could not complete');
   await expect(generateIntake('support chats',vi.fn().mockResolvedValue(new Response(JSON.stringify({candidates:[{finishReason:'MAX_TOKENS',content:{parts:[{text:'{'}]}}]}))))).rejects.toThrow('Incomplete');
+});
+it('does not invoke Gemini without the explicit free-tier setup acknowledgement',async()=>{
+  vi.stubEnv('GEMINI_API_KEY','unit-test-not-a-real-key');vi.stubEnv('GEMINI_FREE_TIER_CONFIRMED','false');
+  const fetcher=vi.fn();await expect(generateIntake('support workload',fetcher)).rejects.toThrow('unavailable');expect(fetcher).not.toHaveBeenCalled();
 });

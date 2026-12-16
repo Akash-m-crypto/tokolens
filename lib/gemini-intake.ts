@@ -2,6 +2,7 @@ import { intakeJsonSchema,intakePrompt } from './intake-prompt';
 import { IntakeUnavailable } from './intake-budget';
 export const intakeModel = 'gemini-3.5-flash-lite';
 export async function generateIntake(description: string, fetcher: typeof fetch = fetch) {
+  if (process.env.GEMINI_FREE_TIER_CONFIRMED!=='true') throw new IntakeUnavailable(503,'AI intake is unavailable. Please enter your workload manually.');
   const key=process.env.GEMINI_API_KEY;
   if (!key) throw new IntakeUnavailable(503,'AI intake is unavailable. Please enter your workload manually.');
   const response=await fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${intakeModel}:generateContent`,{

@@ -2,10 +2,16 @@
 
 I keep secrets in ignored `.env.local` and use the same server-only variable names in Vercel. The ChatGPT Supabase connection manages projects if its action tools are available; it does not automatically configure my application's database connection.
 
+## Free-only checkpoint — 2026-12-16
+
+I created `tokolens` in Mumbai under my selected organisation after Supabase quoted $0/month. Project dashboard: https://supabase.com/dashboard/project/ghqazlecuhylrfqfaihb . The project is healthy, the three tables are created and transaction-wrapped SQL assertions for budget limits, rate limits and report round-trip passed; all test writes were rolled back. The security advisor reports only the expected INFO notice for three RLS-enabled tables without anonymous policies. I deliberately access them through server code. Linter explanation: https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy .
+
+My remaining setup is the local pooled connection and a Gemini key from a project with billing OFF and available free quota. I keep `GEMINI_FREE_TIER_CONFIRMED=false` until I verify that setup, then explicitly set it to true. This acknowledgement does not change Google's billing configuration. There is no paid fallback; if free quota is unavailable I use manual entry. The $5 ledger below is a defensive maximum from the assignment, not an authorised spending budget.
+
 ## Supabase
 
-1. Create a project named `tokolens` at https://supabase.com/dashboard under the intended organisation. Use the free plan if available; choose a region near the audience. Save the database password privately.
-2. Run the complete `db/schema.sql` in the project's SQL Editor. It adds reports, rate-limit buckets and daily budget accounting with RLS and no anonymous policies.
+1. The free project is already created at the dashboard link above. I do not create another project or enable paid add-ons.
+2. The schema is already applied. `db/schema.sql` remains the bootstrap reference for a fresh setup.
 3. Open Connect and select **Session pooler**, copying its URI exactly (normally port 5432). I chose this mode because Supabase documents a Postgres.js pipelining caveat with the shared transaction pooler. I use one encrypted connection per warm instance, prepared statements off, and short idle/connection timeouts. At higher scale I would evaluate a transaction-pooler-compatible driver.
 4. Run `node scripts/init-local-env.cjs` once. It creates `.env.local` without overwriting an existing file and generates the rate-limit HMAC secret without printing it.
 5. Put the real pooled URI in `DATABASE_URL`. Substitute the password locally and URL-encode reserved characters in the password component. Do not paste the URI, password or keys into chat, Git commits or screenshots.
@@ -20,6 +26,6 @@ The configured paid model costs $0.30/M input and $2.50/M output tokens, includi
 
 ## Vercel
 
-After local database and live intake checks pass, import the GitHub repository into Vercel with its Next.js preset. Set `DATABASE_URL`, `GEMINI_API_KEY` and `RATE_LIMIT_SECRET` as server variables. Deploy a preview, test report persistence and intake fallback, then prepare the submission deployment. Do not prefix these variables with `NEXT_PUBLIC_`.
+After local database and live intake checks pass, use a free hosting plan only and import the GitHub repository into Vercel with its Next.js preset. Set `DATABASE_URL`, `GEMINI_API_KEY`, `RATE_LIMIT_SECRET` and the explicit `GEMINI_FREE_TIER_CONFIRMED` acknowledgement as server variables. Deploy a preview, test report persistence and intake fallback, then prepare the submission deployment. Do not prefix secrets with `NEXT_PUBLIC_`. I do not enable paid plans or add-ons.
 
 Supabase: https://supabase.com/docs/guides/database/connecting-to-postgres and https://supabase.com/docs/guides/database/postgres-js . Gemini: https://aistudio.google.com/docs/structured-output and https://aistudio.google.com/docs/interactions-overview . These were checked 2026-12-16; a live integration remains pending.
