@@ -94,3 +94,5 @@ For the sharing HTTP smoke test, run a production build/server on localhost:3100
 Hosted SQL checks passed for contact insertion, unique report/email rejection and serial 40/41 cap assertions in a transaction; all dummy writes were rolled back. RLS is enabled and anon/authenticated reads are denied. These are not parallel application tests. The earlier Day 2 live intake/report flow is verified; extended-schema extraction, browser clarification, live contact capture and inbox delivery remain pending.
 
 Day 3 current verification: all 63 unit tests, lint, type-check and production build passed. Production sharing/fallback HTTP checks passed. These results do not establish live sender delivery or the new schema's provider acceptance.
+
+Provenance regression: tests/intake.test.ts additionally covers metadata-only correction with null values preserved, a single reservation/provider call, and rejection of malformed values or unsupported labels during preparation.

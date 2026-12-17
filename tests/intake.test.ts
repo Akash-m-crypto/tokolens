@@ -29,6 +29,19 @@ it('rejects unknown values falsely marked inferred and excessive workload counts
   expect(()=>validateIntakeOutput(JSON.stringify({workloads:[{...line,requests:null,inferred:['requests']}]}))).toThrow();
   expect(()=>validateIntakeOutput(JSON.stringify({workloads:Array(4).fill(line)}))).toThrow();
 });
+it('repairs only contradictory unknown-field labels before returning review data',async()=>{
+  const reserve=vi.fn().mockResolvedValue(undefined);
+  const generate=vi.fn().mockResolvedValue(JSON.stringify({workloads:[{...line,requests:null,inputTokens:15000,outputTokens:3000,inferred:['requests','inputTokens','outputTokens'],tokenUsage:{totalTokens:15000000,basis:null,period:null}}]}));
+  const result=await runIntake({description:'15M tokens, 15k input and 3k output per request'},{reserve,generate});
+  expect(result.workloads[0]).toMatchObject({requests:null,inputTokens:15000,outputTokens:3000,inferred:['inputTokens','outputTokens'],tokenUsage:{totalTokens:15000000,basis:null,period:null}});
+  expect(Number.isNaN(toReviewWorkloads(result)[0].requests)).toBe(true);
+  expect(reserve).toHaveBeenCalledTimes(1);expect(generate).toHaveBeenCalledTimes(1);
+});
+it('does not use provenance repair to accept bad values or unsupported labels',async()=>{
+  for(const patch of [{requests:'833'},{modelId:'unsupported-model'},{inputTokens:-1},{inferred:['tokenUsage']},{unexpected:'extra'},{tokenUsage:{totalTokens:15000000,basis:'guessed',period:null}}]) {
+    await expect(runIntake({description:'A workload description'},{reserve:async()=>{},generate:async()=>JSON.stringify({workloads:[{...line,...patch}]})})).rejects.toBeInstanceOf(IntakeOutputInvalid);
+  }
+});
 it('does not call the provider before a reservation succeeds',async()=>{
   const reserve=vi.fn().mockRejectedValue(new Error('Budget full'));const generate=vi.fn();
   await expect(runIntake({description:'40k monthly support requests'}, {reserve,generate})).rejects.toThrow('Budget full');expect(generate).not.toHaveBeenCalled();

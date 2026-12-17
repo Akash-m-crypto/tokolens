@@ -13,6 +13,7 @@ Convert explicit k/m volume abbreviations, and daily volumes to monthly using 30
 Map tasks only when the description supports the mapping; mark inferred mappings.
 If unstated, quality may default to "good enough is fine" and each percentage to 0, but mark each such default inferred.
 Use null for any other missing or ambiguous field. Null values are unknown, not inferred.
+Before returning, check inferred against the actual field values: include a field name only if its value is NOT null and was converted, mapped or defaulted. Never add requests to inferred when requests is null. Example: {"requests":null,"inputTokens":15000,"outputTokens":3000,"inferred":["inputTokens","outputTokens"]} correctly labels explicit k-abbreviation conversions; it must not list requests. tokenUsage fields are clarification context and must never appear in inferred.
 Return the schema only. No prose, URLs, personal details, judgments of answers or hallucination audits.
 Catalogue: ${models.map(model=>`${model.id} (${model.provider}: ${model.name})`).join('; ')}`;
 export const intakeJsonSchema = z.toJSONSchema(intakeResultSchema,{unrepresentable:'any'});
