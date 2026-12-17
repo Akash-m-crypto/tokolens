@@ -72,6 +72,7 @@ export function calculateReport(input: unknown) {
     assumptions: [
       'Paid Standard text pricing. Up to 100,000 input and 16,000 output tokens per request. No taxes, tool fees, cache storage or non-text charges.',
       'Alternative models use identical token volumes as a planning assumption; tokenisation, reasoning and retries can differ. Task tiers are documented judgments, not quality guarantees.',
+      'Monthly request counts can be user-confirmed estimates derived from token averages. Confirm the usage period and whether totals include input, output or both.',
       'Current-model contractual discounts do not transfer to other models. Already-enabled caching or batch pricing is not reflected: enter uncached standard traffic only.',
       'Caching uses your hit-rate assumption (default 80%), at least one cold request and provider write charges. Gemini 4 leaves a conservative 2,050-token tail uncached. Cache and batch discounts never stack.',
       'Batch applies only to delay-tolerant traffic when cheaper than synchronous caching. Unsupported or unverified levers receive zero savings.',

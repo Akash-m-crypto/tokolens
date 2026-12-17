@@ -11,6 +11,12 @@ afterEach(()=>{vi.unstubAllEnvs();vi.restoreAllMocks();});
 it('validates structured intake while retaining inferred field labels',()=>{
   const result=validateIntakeOutput(output);expect(result.workloads[0].requests).toBe(40000);expect(result.workloads[0].inferred).toContain('quality');
 });
+it('retains token-volume clarification context without treating it as cost-engine input',()=>{
+  const result=validateIntakeOutput(JSON.stringify({workloads:[{...line,requests:null,tokenUsage:{totalTokens:15000000,basis:null,period:null}}]}));
+  expect(result.workloads[0].tokenUsage).toEqual({totalTokens:15000000,basis:null,period:null});
+  expect(toReviewWorkloads(result)[0]).not.toHaveProperty('tokenUsage');
+  expect(()=>validateIntakeOutput(JSON.stringify({workloads:[{...line,tokenUsage:{totalTokens:-1,basis:null,period:null}}]}))).toThrow();
+});
 it('keeps unknown counts blank instead of creating a zero-cost workload',()=>{
   const result=validateIntakeOutput(JSON.stringify({workloads:[{...line,modelId:null,requests:null,inputTokens:null}]}));
   const review=toReviewWorkloads(result);expect(review[0].modelId).toBe('');expect(Number.isNaN(review[0].requests)).toBe(true);expect(inputSchema.safeParse({workloads:review}).success).toBe(false);

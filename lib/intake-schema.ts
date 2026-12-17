@@ -13,6 +13,11 @@ export const extractedLineSchema = z.object({
   quality: z.enum(['must stay frontier','good enough is fine','cheapest that works']).nullable(),
   repeatedPrefixPercent: percentage, delayTolerantPercent: percentage, existingDiscountPercent: percentage,
   inferred: z.array(z.enum(intakeFields)).max(9),
+  tokenUsage: z.object({
+    totalTokens:z.number().int().positive().max(Number.MAX_SAFE_INTEGER).nullable(),
+    basis:z.enum(['combined','input','output']).nullable(),
+    period:z.enum(['month','week','day']).nullable(),
+  }).strict().optional(),
 }).strict().superRefine((line,ctx) => {
   for (const field of line.inferred) if (line[field]===null) ctx.addIssue({code:'custom',path:['inferred'],message:'Unknown values cannot also be inferred'});
 });

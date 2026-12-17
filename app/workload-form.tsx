@@ -5,6 +5,7 @@ import { models } from '../lib/catalog';
 import { inputSchema, type Workload } from '../lib/schema';
 import { restoreDraft, persistDraft } from '../lib/draft-storage';
 import type { IntakeResult } from '../lib/intake-schema';
+import TokenVolumeReview from './token-volume-review';
 const initial = (): Workload => ({ modelId: models[0].id, requests: 40000, inputTokens: 1500, outputTokens: 300, task: 'chat', quality: 'good enough is fine', repeatedPrefixPercent: 0, delayTolerantPercent: 0, existingDiscountPercent: 0 });
 type FormProps = {storage:string;prefill?:Workload[];provenance?:IntakeResult};
 export default function WorkloadForm({ storage,prefill,provenance }: FormProps) {
@@ -65,6 +66,7 @@ function BrowserWorkloadForm({ storage,prefill,provenance }: FormProps) {
       <label>Task<select required value={line.task} onChange={e => update(index, { task: e.target.value as Workload['task'] })}><option value="">Choose the task</option>{['chat','classification/extraction','summarisation','code generation','RAG/Q&A','agentic/multi-step'].map(task => <option key={task}>{task}</option>)}</select></label>
       <label className="wide">Quality requirement<select required value={line.quality} onChange={e => update(index, { quality: e.target.value as Workload['quality'] })}><option value="">Choose a quality requirement</option>{['must stay frontier','good enough is fine','cheapest that works'].map(quality => <option key={quality}>{quality}</option>)}</select></label>
       </div>
+      {(Number.isNaN(line.requests)||annotations[index]?.tokenUsage?.totalTokens!=null)&&<TokenVolumeReview usage={annotations[index]?.tokenUsage} inputTokens={line.inputTokens} outputTokens={line.outputTokens} onApply={requests=>update(index,{requests})}/>}
       <details open={Boolean(provenance)}><summary>Refine assumptions · existing discounts</summary><p className="quiet">A repeated prefix does not guarantee cache hits. Adjust expected hit rate and easy-request share; both are planning assumptions. Set routing to 0 to disable it. Contract discounts apply only to the current model. Long-context prices above 100,000 input tokens are outside this snapshot.</p><div className="grid">{([['repeatedPrefixPercent','Repeated input prefix (%)'],['delayTolerantPercent','Requests that can wait 24h (%)'],['existingDiscountPercent','Existing flat discount (%)'],['cacheHitPercent','Expected cache hit rate (%)'],['routingEasyPercent','Assumed easy routing share (%)']] as const).map(([field,label]) => <label key={field}>{label}<input type="number" required min="0" max="100" step="0.1" value={Number.isNaN(line[field]) ? '' : line[field] ?? (field === 'cacheHitPercent' ? 80 : 20)} onChange={e => update(index, { [field]: e.target.valueAsNumber })}/></label>)}</div></details>
     </section>)}
     <button className="secondary" type="button" disabled={workloads.length >= 10} onClick={() => setWorkloads(lines => [...lines, initial()])}>+ Add workload</button>

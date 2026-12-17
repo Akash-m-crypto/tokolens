@@ -4,7 +4,7 @@ I use Gemini only to extract workload fields. I keep calculations and recommenda
 
 ## Model and configuration
 
-Gemini 3.5 Flash-Lite; supported generateContent API, temperature 0, maximum output 4096 tokens, JSON MIME type and JSON Schema. No tools, retrieval, external URL calls or automatic retries. This configuration is implemented but a live request remains pending local credentials and database verification.
+Gemini 3.5 Flash-Lite; supported generateContent API, temperature 0, maximum output 4096 tokens, JSON MIME type and JSON Schema. No tools, retrieval, external URL calls or automatic retries. The original extraction-to-report flow was verified live on 2026-12-16. The extended tokenUsage clarification schema needs a new live extraction check.
 
 ## Full system instruction
 
@@ -16,6 +16,7 @@ A provider name, family name or ambiguous alias is not an exact model: return nu
 Match an explicit model name to its catalogue ID, never return the display name as modelId. If there is no exact catalogue match, modelId must be null so the user can select it during review.
 Never invent request counts or token counts. Missing counts must be null, not zero.
 Requests means a whole-number monthly request count. A total token volume is not a request count. Without an explicit time period or when division by average tokens produces a fractional request count, leave requests null. Never round it silently.
+For each workload include tokenUsage with totalTokens, basis and period. Preserve an explicit total token volume (15M tokens means totalTokens 15000000, never 1500000 requests). basis is combined, input or output only if explicitly stated; otherwise null. period is month, week or day only if explicitly stated; otherwise null. Do not assume that an unspecified total includes both input and output. If no total is supplied use null values. tokenUsage is context for clarification, not calculated requests.
 Convert explicit k/m volume abbreviations, and daily volumes to monthly using 30 days; mark conversions inferred.
 Map tasks only when the description supports the mapping; mark inferred mappings.
 If unstated, quality may default to "good enough is fine" and each percentage to 0, but mark each such default inferred.
@@ -195,6 +196,59 @@ The exact trimmed description entered by the visitor is sent as one user text pa
                 "existingDiscountPercent"
               ]
             }
+          },
+          "tokenUsage": {
+            "type": "object",
+            "properties": {
+              "totalTokens": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "basis": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "combined",
+                      "input",
+                      "output"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "period": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "month",
+                      "week",
+                      "day"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "totalTokens",
+              "basis",
+              "period"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -226,4 +280,4 @@ Nullable fields distinguish missing information from a genuine zero. Exact catal
 
 ## Failure cases and evolution
 
-My automated cases reject numeric strings such as "40k" in a numeric output field, unsupported model IDs, extra audit fields, inferred values that are also null, invalid JSON and incomplete provider responses. The prompt asks the model to normalise explicit abbreviations but to leave absent token counts unknown. These are constructed regression cases; I have not claimed they came from a live early prompt. Actual live prompt iterations will be recorded after setup.
+My automated cases reject numeric strings such as "40k" in a numeric output field, unsupported model IDs, extra audit fields, inferred values that are also null, invalid JSON and incomplete provider responses. The prompt asks the model to normalise explicit abbreviations but to leave absent token counts unknown. These are constructed regression cases; I have not claimed they came from a live early prompt. A live description containing "15M tokens" and average input/output counts exposed confusion between total tokens and monthly requests. I now preserve tokenUsage context, require confirmation of its basis and period, and offer a deterministic rounded request estimate for explicit acceptance. I do not claim the original failing response was captured: the earlier generic validation error did not identify the exact field.

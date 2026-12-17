@@ -76,3 +76,21 @@ Free-only continuation: a fourteenth intake test proves the provider is never in
 `tests/database-diagnostics.test.ts` adds three cases for known-code classification, nested network causes and exclusion of arbitrary potentially secret-bearing codes/messages. The suite now has 44 passing tests. These cases validate safe error reporting.
 
 Integration verification on 2026-12-16: hosted report creation and retrieval passed through the app, with independent SQL confirming the saved snapshots ($480/month baseline and $14.64/month optimised estimate). Live Gemini generation, concurrent admission and AI-review UI verification remain pending.
+
+## Day 3 additions
+
+Run unit tests with `npm test`.
+
+| File | Added cases |
+| --- | --- |
+| `tests/token-volume.test.ts` | Missing basis/period; 15M combined-token conversion and rounding; separate input/output totals; 30-day daily/weekly normalisation; invalid averages/totals and request bounds. |
+| `tests/report-sharing.test.ts` | Trusted-origin construction and rejection of unsafe origins; honest baseline/zero-savings summaries; exclusion of contact fields. |
+| `tests/lead.test.ts` | Consent/normalisation/length/bot-trap validation; free-tier send gate; shared-sender recipient gate; bounded idempotent plain-text sending; refusal/malformed-output/timeout handling. |
+| `tests/intake.test.ts` | Clarification metadata validation and exclusion from the cost-engine workload. |
+| `tests/sharing-smoke.cjs` | Production report rendering, copy/contact UI, OG/Twitter tags, PNG signature, unknown-report image 404, disabled AI intake, cross-origin denial and storage-unavailable lead fallback. |
+
+For the sharing HTTP smoke test, run a production build/server on localhost:3100 with DATABASE_URL and GEMINI_API_KEY empty, both provider acknowledgements false, and APP_URL=http://localhost:3100; then run `node tests/sharing-smoke.cjs`. This isolates the test from live provider calls and hosted writes.
+
+Hosted SQL checks passed for contact insertion, unique report/email rejection and serial 40/41 cap assertions in a transaction; all dummy writes were rolled back. RLS is enabled and anon/authenticated reads are denied. These are not parallel application tests. The earlier Day 2 live intake/report flow is verified; extended-schema extraction, browser clarification, live contact capture and inbox delivery remain pending.
+
+Day 3 current verification: all 63 unit tests, lint, type-check and production build passed. Production sharing/fallback HTTP checks passed. These results do not establish live sender delivery or the new schema's provider acceptance.
