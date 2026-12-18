@@ -96,3 +96,5 @@ Hosted SQL checks passed for contact insertion, unique report/email rejection an
 Day 3 current verification: all 63 unit tests, lint, type-check and production build passed. Production sharing/fallback HTTP checks passed. These results do not establish live sender delivery or the new schema's provider acceptance.
 
 Provenance regression: tests/intake.test.ts additionally covers metadata-only correction with null values preserved, a single reservation/provider call, and rejection of malformed values or unsupported labels during preparation.
+
+Live integration verification on 2026-12-18: a manual 833-request report saved a $199.92 monthly baseline; independent hosted SQL confirmed the workload, baseline and provider-accepted email status. The report email arrived in the permitted account-owner inbox. This verifies that test recipient only; the token-helper interaction and deployed/public-recipient path remain unverified.

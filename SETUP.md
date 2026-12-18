@@ -33,3 +33,7 @@ Before deployment, I still need to verify live free-tier intake and the complete
 ## Day 3 configuration status
 
 Private lead storage setup is complete. A fresh database also needs `db/lead-schema.sql`. Sharing uses `APP_URL` (the exact deployed HTTPS origin). Optional server email uses `RESEND_API_KEY`, `RESEND_FROM`, `RESEND_TEST_RECIPIENT` for a shared test sender, and `EMAIL_FREE_TIER_CONFIRMED=false` until free-only configuration is confirmed. The shared Resend sender is account-owner-only; general delivery requires a verified domain. No paid plan is enabled. Live email and Vercel deployment remain pending.
+
+## Day 4 verification status
+
+Service setup is complete for the local account-owner email test. Inbox delivery and hosted report/contact persistence are verified. Vercel deployment remains pending; new production emails must use the deployed APP_URL. The shared test sender remains restricted to its permitted recipient.

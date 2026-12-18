@@ -30,3 +30,10 @@ Free-only continuation: I added an explicit free-tier setup acknowledgement that
 **Tomorrow:** I plan to verify delivery to the permitted test inbox, validate the token-helper flow with realistic inputs, prepare Vercel deployment and check mobile accessibility/performance.
 
 End-of-day checkpoint: 65 unit tests, lint, TypeScript and the production build passed. Sharing/fallback HTTP checks and hosted contact persistence passed. Email delivery, browser confirmation of the request estimate and deployed verification remain pending; I have not marked the full assignment complete.
+
+## Day 4 — 2026-12-18
+**Hours worked:** To be filled in from my actual time spent.
+**Shipped today:** I verified the manual report-to-email path with a realistic 833-request workload. The saved baseline is $199.92/month, the hosted contact record reports provider acceptance, and the report email arrived in my permitted test inbox. No application code changed for this verification checkpoint.
+**Learned:** Provider acceptance and actual inbox arrival are separate checks; both are now confirmed for this test. Local report links still need a public deployment origin before other people can open them.
+**Stuck on:** I still need to exercise the token-helper interaction, deploy to Vercel and verify the public app. Arbitrary-recipient email needs a verified sender domain. Customer conversations and submission assets remain outstanding.
+**Tomorrow:** I plan to finish deployment validation and submission evidence. I will update this entry as today's remaining checks progress.
