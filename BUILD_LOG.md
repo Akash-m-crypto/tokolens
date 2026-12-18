@@ -43,3 +43,5 @@ Token-helper verification: accepting the rounded 833-request estimate produced a
 Production checkpoint: deployed to https://tokolens.vercel.app/ on the Hobby plan. I verified the public saved report and receipt/opening of a production report-email link. The report shows a $199.92 baseline and $3.04878 unrounded optimised monthly estimate. This confirms the permitted test recipient only; unrestricted email is not claimed.
 
 Mobile Lighthouse checkpoint: the homepage scored 91/100/96 and the saved report 87/100/96 for Performance/Accessibility/Best Practices. Both meet the brief's thresholds; raw JSON audits are saved. I added a reproducible favicon to address the 404 found in both audits. The fix still needs deployment, and manual accessibility/submission evidence remains incomplete.
+
+Palette experiment: I prepared a Can Can/Pigeon Post theme with supporting Blossom, Mandy's Pink and Bermuda Grey accents on design/pastel-theme. The baseline main branch retains the green palette. Lint, build and isolated HTTP checks passed; visual acceptance and new deployed Lighthouse scores remain pending.

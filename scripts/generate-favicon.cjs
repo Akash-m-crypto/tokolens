@@ -6,7 +6,7 @@
   for(let y=0;y<size;y++)for(let x=0;x<size;x++) {
     const alpha=Math.round(Math.max(0,Math.min(1,15.5-Math.hypot(x+.5-16,y+.5-16)))*255);
     const letter=(x>=8&&x<24&&y>=7&&y<12)||(x>=13&&x<19&&y>=7&&y<26);
-    const [r,g,b]=letter?[246,247,241]:[36,99,77];
+    const [r,g,b]=letter?[40,38,60]:[213,145,164];
     const index=((size-1-y)*size+x)*4;
     pixels.set([b,g,r,alpha],index);
     if(!alpha)mask[(size-1-y)*4+Math.floor(x/8)]|=1<<(7-x%8);
