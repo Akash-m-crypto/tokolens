@@ -35,5 +35,7 @@ End-of-day checkpoint: 65 unit tests, lint, TypeScript and the production build 
 **Hours worked:** To be filled in from my actual time spent.
 **Shipped today:** I verified the manual report-to-email path with a realistic 833-request workload. The saved baseline is $199.92/month, the hosted contact record reports provider acceptance, and the report email arrived in my permitted test inbox. No application code changed for this verification checkpoint.
 **Learned:** Provider acceptance and actual inbox arrival are separate checks; both are now confirmed for this test. Local report links still need a public deployment origin before other people can open them.
-**Stuck on:** I still need to exercise the token-helper interaction, deploy to Vercel and verify the public app. Arbitrary-recipient email needs a verified sender domain. Customer conversations and submission assets remain outstanding.
+**Stuck on:** The token-helper interaction now passed live: I accepted 833 estimated requests and generated the expected report. Vercel deployment and public-app checks remain pending. Arbitrary-recipient email needs a verified sender domain; customer conversations and submission assets remain outstanding.
 **Tomorrow:** I plan to finish deployment validation and submission evidence. I will update this entry as today's remaining checks progress.
+
+Token-helper verification: accepting the rounded 833-request estimate produced a $199.92 monthly baseline, about $3.05 optimised spend and $196.87 potential monthly savings. Annual savings use unrounded engine values. Deployment remains the next step.
