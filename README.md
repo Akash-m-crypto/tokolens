@@ -4,7 +4,7 @@ I am building TokoLens as an independent LLM API cost audit for technical founde
 
 ## Current status
 
-This is a working assignment in progress. Nineteen models cover six providers; DeepSeek has only two distinct current models, an explicit exception to the requested three per provider. Replacement, caching, batch, routing and an illustrative Meterline offer are calculated deterministically. Task tiers and token volumes are planning assumptions, not proof of replacement quality. The original Gemini intake-to-report flow and hosted report persistence are verified. Token-volume clarification, private lead capture/protection, dynamic sharing previews and a bounded Resend adapter are implemented. The extended intake schema, hosted contact capture and report-email delivery to the permitted test inbox are verified. The token-helper interaction is verified; production deployment remains outstanding. Arbitrary-recipient email still requires a verified sender domain.
+This is a working assignment in progress. Nineteen models cover six providers; DeepSeek has only two distinct current models, an explicit exception to the requested three per provider. Replacement, caching, batch, routing and an illustrative Meterline offer are calculated deterministically. Task tiers and token volumes are planning assumptions, not proof of replacement quality. The original Gemini intake-to-report flow and hosted report persistence are verified. Token-volume clarification, private lead capture/protection, dynamic sharing previews and a bounded Resend adapter are implemented. The extended intake schema, hosted contact capture and report-email delivery to the permitted test inbox are verified. The token-helper interaction, Vercel production deployment and report-email delivery with a public link are verified. Mobile Lighthouse passed the required thresholds on the homepage (91/100/96) and saved report (87/100/96); final submission checks remain in progress. Arbitrary-recipient email still requires a verified sender domain.
 
 ## Quick start
 
@@ -26,7 +26,7 @@ For durable deployment, create a Postgres database, execute `db/schema.sql` and 
 
 ## Submission assets — pending
 
-- Live URL: not deployed.
+- Live URL: [tokolens.vercel.app](https://tokolens.vercel.app/).
 - Demo video: not recorded.
 - Screenshots: capture at least three after browser validation.
 - Validation: lint, type-check, 27 unit/regression tests, production build and production HTTP report creation/reload checks passed on 2026-12-15 via direct Node entrypoints. I manually confirmed draft persistence in the baseline milestone. See TESTS.md for current validation; production visual/performance checks and remote CI still need verification.

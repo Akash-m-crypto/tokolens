@@ -37,3 +37,5 @@ Private lead storage setup is complete. A fresh database also needs `db/lead-sch
 ## Day 4 verification status
 
 Service setup is complete for the local account-owner email test. Inbox delivery and hosted report/contact persistence are verified. Vercel deployment remains pending; new production emails must use the deployed APP_URL. The shared test sender remains restricted to its permitted recipient.
+
+Production deployment is complete at https://tokolens.vercel.app/. The production APP_URL is configured and a redeployment applied it. Public saved-report rendering and email-link delivery to the permitted test inbox are verified.

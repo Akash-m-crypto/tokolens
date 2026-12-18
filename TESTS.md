@@ -98,3 +98,20 @@ Day 3 current verification: all 63 unit tests, lint, type-check and production b
 Provenance regression: tests/intake.test.ts additionally covers metadata-only correction with null values preserved, a single reservation/provider call, and rejection of malformed values or unsupported labels during preparation.
 
 Live integration verification on 2026-12-18: a manual 833-request report saved a $199.92 monthly baseline; independent hosted SQL confirmed the workload, baseline and provider-accepted email status. The report email arrived in the permitted account-owner inbox. This verifies that test recipient only; the token-helper interaction and deployed/public-recipient path remain unverified.
+
+Production integration checkpoint on 2026-12-18: the deployed saved report rendered at https://tokolens.vercel.app/reports/770c7d22-cd3c-4064-9177-16a0e24d1a05; independent hosted SQL confirmed the $199.92 baseline, $3.04878 unrounded optimised amount and accepted email status. The test recipient confirmed receipt of the public link and opened the report. Lighthouse scores are not yet recorded.
+
+## Deployed mobile Lighthouse — 2026-12-18
+
+I ran Chrome DevTools Lighthouse 13.6.0 against the deployed saved report at `https://tokolens.vercel.app/reports/770c7d22-cd3c-4064-9177-16a0e24d1a05`. The audit used mobile navigation mode, emulated Moto G Power, Slow 4G and Chromium 159.0.0.0, captured at 22:34 IST. Scores were read from the completed DevTools report and verified against the saved lighthouse-report-mobile.json export.
+
+| Category | Measured | Required | Result |
+| --- | --- | --- | --- |
+| Performance | 87 | 85 | Pass |
+| Accessibility | 100 | 90 | Pass |
+| Best Practices | 96 | 90 | Pass |
+| SEO | 90 | Not specified | Informational |
+
+FCP and LCP were 1.1s, Total Blocking Time 410ms, CLS 0 and Speed Index 4.4s. The audit flagged a browser console error and missing report meta description; these require inspection rather than an assumed cause. The run used the existing Chrome profile, not an extension-free controlled lab. Scores vary across runs and automated accessibility is not a substitute for keyboard/manual review. The separate homepage audit also passed: Performance 91, Accessibility 100, Best Practices 96 and SEO 100. Its export is lighthouse-home-mobile.json (22:37 IST).
+
+Audit follow-up: both JSON exports identify /favicon.ico returning 404 as the console error. I added a reproducible icon and an HTTP smoke assertion for a successful ICO response. New production scores are not claimed before deploying the fix.

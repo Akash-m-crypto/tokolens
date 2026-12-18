@@ -35,7 +35,11 @@ End-of-day checkpoint: 65 unit tests, lint, TypeScript and the production build 
 **Hours worked:** To be filled in from my actual time spent.
 **Shipped today:** I verified the manual report-to-email path with a realistic 833-request workload. The saved baseline is $199.92/month, the hosted contact record reports provider acceptance, and the report email arrived in my permitted test inbox. No application code changed for this verification checkpoint.
 **Learned:** Provider acceptance and actual inbox arrival are separate checks; both are now confirmed for this test. Local report links still need a public deployment origin before other people can open them.
-**Stuck on:** The token-helper interaction now passed live: I accepted 833 estimated requests and generated the expected report. Vercel deployment and public-app checks remain pending. Arbitrary-recipient email needs a verified sender domain; customer conversations and submission assets remain outstanding.
+**Stuck on:** The token-helper interaction now passed live: I accepted 833 estimated requests and generated the expected report. Vercel production deployment, public saved-report rendering and report-email delivery with the production URL are now verified. Mobile Lighthouse and final submission checks remain pending. Arbitrary-recipient email needs a verified sender domain; customer conversations and submission assets remain outstanding.
 **Tomorrow:** I plan to finish deployment validation and submission evidence. I will update this entry as today's remaining checks progress.
 
 Token-helper verification: accepting the rounded 833-request estimate produced a $199.92 monthly baseline, about $3.05 optimised spend and $196.87 potential monthly savings. Annual savings use unrounded engine values. Deployment remains the next step.
+
+Production checkpoint: deployed to https://tokolens.vercel.app/ on the Hobby plan. I verified the public saved report and receipt/opening of a production report-email link. The report shows a $199.92 baseline and $3.04878 unrounded optimised monthly estimate. This confirms the permitted test recipient only; unrestricted email is not claimed.
+
+Mobile Lighthouse checkpoint: the homepage scored 91/100/96 and the saved report 87/100/96 for Performance/Accessibility/Best Practices. Both meet the brief's thresholds; raw JSON audits are saved. I added a reproducible favicon to address the 404 found in both audits. The fix still needs deployment, and manual accessibility/submission evidence remains incomplete.
