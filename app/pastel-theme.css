@@ -1,5 +1,5 @@
-/* Experimental palette. main retains the original green theme. */
-:root {
+/* Pastel overrides are active only for the selected pastel palette. */
+:root[data-palette="pastel"] {
   --can-can: #d591a4;
   --pigeon-post: #afbdd9;
   --blossom: #dcb4bc;
@@ -22,7 +22,7 @@
   --chart-outline: #74768c;
 }
 
-body {
+html[data-palette="pastel"] body {
   min-height: 100vh;
   /* The two primary colours form the actual canvas, not faint decorations. */
   background-color: var(--pigeon-post);
@@ -32,78 +32,77 @@ body {
     linear-gradient(90deg, var(--can-can), var(--pigeon-post) 65%);
 }
 
-header { border-bottom-color: #c9c6d8; }
-.badge {
+html[data-palette="pastel"] header { border-bottom-color: #c9c6d8; }
+html[data-palette="pastel"] .badge {
   background: var(--pigeon-post);
   color: var(--ink);
   border-color: #8c9bb6;
 }
-.brand-icon, h1 em { color: var(--brand); }
-.intro h1 { max-width: 780px; }
-.form-panel {
+html[data-palette="pastel"] .brand-icon, html[data-palette="pastel"] h1 em { color: var(--brand); }
+html[data-palette="pastel"] .intro h1 { max-width: 780px; }
+html[data-palette="pastel"] .form-panel {
   background: var(--white);
   border-color: var(--blossom);
   box-shadow: 0 10px 35px #482b4612;
 }
-.note {
+html[data-palette="pastel"] .note {
   color: #4d4b66;
   border-left-color: var(--bermuda-grey);
   background: #edf0f8;
 }
-input, select, textarea {
+html[data-palette="pastel"] input, html[data-palette="pastel"] select, html[data-palette="pastel"] textarea {
   border-color: var(--control-border);
   background: #fff;
   color: var(--ink);
   accent-color: var(--brand);
 }
-input:focus-visible, select:focus-visible, textarea:focus-visible,
-button:focus-visible, a:focus-visible, summary:focus-visible {
+html[data-palette="pastel"] input:focus-visible, html[data-palette="pastel"] select:focus-visible, html[data-palette="pastel"] textarea:focus-visible, html[data-palette="pastel"] button:focus-visible, html[data-palette="pastel"] a:focus-visible, html[data-palette="pastel"] summary:focus-visible {
   outline-color: var(--focus);
 }
-button { transition: background-color 120ms ease, box-shadow 120ms ease; }
-.primary {
+html[data-palette="pastel"] button { transition: background-color 120ms ease, box-shadow 120ms ease; }
+html[data-palette="pastel"] .primary {
   background: var(--can-can);
   color: var(--ink);
   font-weight: 700;
   box-shadow: 0 3px 0 #482b461c;
 }
-.primary:hover:not(:disabled) { background: #c9839b; }
-.secondary {
+html[data-palette="pastel"] .primary:hover:not(:disabled) { background: #c9839b; }
+html[data-palette="pastel"] .secondary {
   background: var(--pigeon-post);
   color: var(--ink);
 }
-.secondary:hover:not(:disabled) { background: #9eafd0; }
-.text-button { color: var(--brand); }
-.error { color: #8a2442; background: #fbe9ef; border-radius: 8px; }
+html[data-palette="pastel"] .secondary:hover:not(:disabled) { background: #9eafd0; }
+html[data-palette="pastel"] .text-button { color: var(--brand); }
+html[data-palette="pastel"] .error { color: #8a2442; background: #fbe9ef; border-radius: 8px; }
 
-.metrics article {
+html[data-palette="pastel"] .metrics article {
   background: var(--pigeon-post);
   border-color: #8c9bb6;
 }
-.metrics article:nth-child(2) {
+html[data-palette="pastel"] .metrics article:nth-child(2) {
   background: var(--can-can);
   border-color: #ad6d84;
 }
-.metrics article:nth-child(3) {
+html[data-palette="pastel"] .metrics article:nth-child(3) {
   background: #f0e3e8;
   border-color: var(--blossom);
 }
-.metrics p, .metrics strong { color: var(--ink); }
-.first-action {
+html[data-palette="pastel"] .metrics p, html[data-palette="pastel"] .metrics strong { color: var(--ink); }
+html[data-palette="pastel"] .first-action {
   border-left-color: var(--can-can);
   background: linear-gradient(110deg, #e5eaf5, #f6edf2);
 }
-.token-clarification {
+html[data-palette="pastel"] .token-clarification {
   background: #e9edf7;
   border-top-color: var(--bermuda-grey);
 }
-th { color: #4d4b66; background: #f0edf6; }
-footer { border-top-color: #c9c6d8; }
+html[data-palette="pastel"] th { color: #4d4b66; background: #f0edf6; }
+html[data-palette="pastel"] footer { border-top-color: #c9c6d8; }
 
 @media (prefers-reduced-motion: reduce) {
-  button { transition: none; }
+  html[data-palette="pastel"] button { transition: none; }
 }
 @media print {
-  body { background: #fff; }
-  .form-panel { box-shadow: none; }
+  html[data-palette="pastel"] body { background: #fff; }
+  html[data-palette="pastel"] .form-panel { box-shadow: none; }
 }

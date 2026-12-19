@@ -52,3 +52,5 @@ Palette experiment: I prepared a Can Can/Pigeon Post theme with supporting Bloss
 **Learned:** A palette's primary colours need to occupy the main visual surfaces, rather than appearing only on controls. Stronger background colour also requires recalculating contrast for secondary text and focus indicators.
 **Stuck on:** The revised theme needs visual acceptance and a fresh deployed audit before merging. Arbitrary-recipient email, customer conversations, screenshots/video and final written deliverables still need completion or verification.
 **Tomorrow:** I plan to finish the accepted design, remaining submission evidence and final checks. I will update this entry as today's work progresses.
+
+Accepted palette checkpoint: I integrated the design branch into main and added a persistent header palette toggle. The preference is restored before page content paints, supports current-tab fallback when storage is blocked, and synchronises between tabs. Seven new regression cases bring the suite to 72 passing tests; lint and build passed. Function-by-function decisions are recorded in PALETTE_SWITCHER.md. Deployed browser/Lighthouse confirmation remains pending.

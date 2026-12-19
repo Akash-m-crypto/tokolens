@@ -42,3 +42,7 @@ Free-only constraint: I created the Supabase project at its quoted $0/month, app
 ## Sharing and contact configuration
 
 Set APP_URL to the deployed HTTPS origin. Contact capture requires the private lead schema and RATE_LIMIT_SECRET. Optional email uses RESEND_API_KEY, RESEND_FROM, RESEND_TEST_RECIPIENT for a shared test sender, and EMAIL_FREE_TIER_CONFIRMED; see .env.example. The shared sender can only email the account owner. General recipient delivery requires a verified domain. No paid plan is enabled or required by the code. Email failures preserve the report and explicitly offer its link.
+
+## Colour palettes
+
+The header switches between the approved Can Can/Pigeon Post palette and the original beige/green palette. The choice persists in browser storage and is restored before content appears. Pastel is the first-visit default. See PALETTE_SWITCHER.md for implementation decisions and validation. The older Lighthouse exports predate this control and must be rechecked after deployment.

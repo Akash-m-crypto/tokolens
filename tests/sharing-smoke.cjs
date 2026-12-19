@@ -7,6 +7,10 @@
   }
   const workload={modelId:'gemini-4-carbon',requests:40000,inputTokens:1500,outputTokens:300,task:'chat',quality:'good enough is fine',repeatedPrefixPercent:0,delayTolerantPercent:0,existingDiscountPercent:0};
   const home=await fetch(base);assert.equal(home.status,200);
+  const homepage=await home.text();
+  assert.ok(homepage.includes('data-palette="pastel"'));
+  assert.ok(homepage.includes('aria-label="Can Can and Pigeon Post colour palette"'));
+  assert.ok(homepage.indexOf('id="tokolens-palette-init"')>=0&&homepage.indexOf('id="tokolens-palette-init"')<homepage.indexOf('<body'));
   const favicon=await fetch(`${base}/favicon.ico`);assert.equal(favicon.status,200);
   assert.equal(Buffer.from(await favicon.arrayBuffer()).subarray(0,6).toString('hex'),'000001000100');
   const saved=await fetch(`${base}/api/reports`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workloads:[workload]})});

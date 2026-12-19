@@ -115,3 +115,7 @@ I ran Chrome DevTools Lighthouse 13.6.0 against the deployed saved report at `ht
 FCP and LCP were 1.1s, Total Blocking Time 410ms, CLS 0 and Speed Index 4.4s. The audit flagged a browser console error and missing report meta description; these require inspection rather than an assumed cause. The run used the existing Chrome profile, not an extension-free controlled lab. Scores vary across runs and automated accessibility is not a substitute for keyboard/manual review. The separate homepage audit also passed: Performance 91, Accessibility 100, Best Practices 96 and SEO 100. Its export is lighthouse-home-mobile.json (22:37 IST).
 
 Audit follow-up: both JSON exports identify /favicon.ico returning 404 as the console error. I added a reproducible icon and an HTTP smoke assertion for a successful ICO response. New production scores are not claimed before deploying the fix.
+
+## Palette preference tests
+
+Run npm test. tests/palette.test.ts adds seven cases: allowlisted palette/server default; early classic restoration; blocked or untrusted startup storage; isolated preference persistence and subscriber notification; write-failure current-tab fallback; cross-tab updates with unrelated keys ignored; and listener cleanup. The full suite now has 72 passing tests. The sharing HTTP smoke suite also asserts the default root attribute, accessible palette control and startup-script position before body content.
