@@ -22,7 +22,7 @@ The preference uses a separate `tokolens-palette-v1` localStorage key. It is not
 
 Seven new tests cover allowlisted preferences and the server default, startup restoration, blocked/untrusted storage, persistence without changing drafts, current-tab fallback, cross-tab synchronisation and listener cleanup. The HTTP smoke suite checks the rendered control/default root attribute and that the startup script appears before body content.
 
-The full suite has 72 passing tests; lint and production build passed. A fresh browser interaction check and deployed Lighthouse run are needed after publishing. Earlier Lighthouse exports describe the previous green-theme build.
+The full suite has 72 passing tests; lint and production build passed. I confirmed that the deployed header control switches both palettes and preserves the choice after refresh. Production screenshots in the README show the accepted pastel palette. A fresh deployed Lighthouse run is still needed; earlier Lighthouse exports describe the previous green-theme build.
 
 ## Reversibility
 

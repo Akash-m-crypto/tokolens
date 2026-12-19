@@ -24,14 +24,49 @@ For durable deployment, create a Postgres database, execute `db/schema.sql` and 
 4. I preserve inputs and pricing evidence in saved snapshots so catalogue updates do not silently change shared reports.
 5. I use local files for development without accounts and a Postgres adapter for production storage. This is explicitly a development fallback.
 
-## Submission assets — pending
+## Submission assets
 
 - Live URL: [tokolens.vercel.app](https://tokolens.vercel.app/).
 - Demo video: not recorded.
-- Screenshots: capture at least three after browser validation.
-- Validation: lint, type-check, 27 unit/regression tests, production build and production HTTP report creation/reload checks passed on 2026-12-15 via direct Node entrypoints. I manually confirmed draft persistence in the baseline milestone. See TESTS.md for current validation; production visual/performance checks and remote CI still need verification.
+- Screenshots: five production screenshots are included below, with browser chrome and personal inbox information cropped out.
+- Validation: the latest implementation checkpoint has 72 passing tests, lint, a production build and isolated production HTTP checks. I confirmed the deployed palette switch and persistence after refresh. The committed Lighthouse exports predate the final palette control; a fresh audit and remote CI verification remain pending. See TESTS.md for the validation history.
+- Customer research: three conversations are documented in CUSTOMER_CONVERSATIONS.md. One is supplementary feedback from a subscription-only user; at least one replacement API-customer interview and remaining participant metadata are still needed.
 
 See BUILD_LOG.md for actual progress and TESTS.md for the current test inventory.
+
+## Screenshots
+
+I captured these views from the deployed application on 2026-12-19 using the Can Can/Pigeon Post palette. They show one example workload: 15 million combined monthly tokens, averaging 15,000 input and 3,000 output tokens per request, rounded to 833 monthly requests. These are planning estimates, not measured savings after switching providers. The report views show the same [saved estimate](https://tokolens.vercel.app/reports/068913db-6059-46eb-9734-243d20f7ab24).
+
+### Editable workload review
+
+The review form exposes detected values and initially missing fields before calculation.
+
+![Editable workload review with 833 monthly requests](docs/screenshots/01-workload-review.webp)
+
+### Token-volume clarification
+
+The helper distinguishes tokens from requests and shows the conversion before I accept the rounded estimate.
+
+![Token helper converting 15 million combined monthly tokens to approximately 833 requests](docs/screenshots/02-token-volume-helper.webp)
+
+### Verdict and headline estimates
+
+The saved scenario compares a $199.92 monthly baseline with an approximately $3.05 optimised estimate, subject to the displayed quality caveat. Annual savings use unrounded engine values.
+
+![Saved verdict with current and optimised monthly estimates and potential annual savings](docs/screenshots/03-savings-overview.webp)
+
+### Savings breakdown
+
+The chart attributes the difference to individual levers rather than adding overlapping discounts.
+
+![Monthly scenario breakdown with a model-change contribution of approximately 196.87 dollars](docs/screenshots/04-savings-chart.webp)
+
+### Expandable comparison and evidence
+
+The expanded table lists three eligible candidates with prices, task tiers and evidence links. Eligibility is a planning judgment, not a guarantee of equivalent output quality.
+
+![Expanded comparison of three model candidates with pricing and capability evidence](docs/screenshots/05-model-comparison.webp)
 
 ## Day 2 implementation
 
