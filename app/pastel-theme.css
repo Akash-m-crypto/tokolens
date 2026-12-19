@@ -6,16 +6,16 @@
   --mandys-pink: #f2c3b2;
   --bermuda-grey: #6b8ba2;
   --ink: #28263c;
-  --muted: #5d5d72;
-  --brand: #883f60;
+  --muted: #3d344c;
+  --brand: #482b46;
   /* Compatibility with existing components' colour token. */
   --green: var(--brand);
-  --paper: #f7f5fa;
+  --paper: var(--pigeon-post);
   --white: #fffafd;
   --line: #dad6e3;
   --accent: var(--pigeon-post);
   --control-border: #7c7e98;
-  --focus: #854464;
+  --focus: #482b46;
   --chart-total: var(--can-can);
   --chart-saving: var(--pigeon-post);
   --chart-increase: var(--mandys-pink);
@@ -23,10 +23,13 @@
 }
 
 body {
-  background:
-    radial-gradient(ellipse at 3% 0%, #d591a42b, transparent 42rem),
-    radial-gradient(ellipse at 97% 12%, #afbdd94d, transparent 44rem),
-    var(--paper);
+  min-height: 100vh;
+  /* The two primary colours form the actual canvas, not faint decorations. */
+  background-color: var(--pigeon-post);
+  background-image:
+    radial-gradient(ellipse at 0% 0%, var(--can-can), transparent 68%),
+    radial-gradient(ellipse at 100% 100%, #d591a4a6, transparent 64%),
+    linear-gradient(90deg, var(--can-can), var(--pigeon-post) 65%);
 }
 
 header { border-bottom-color: #c9c6d8; }
@@ -39,8 +42,8 @@ header { border-bottom-color: #c9c6d8; }
 .intro h1 { max-width: 780px; }
 .form-panel {
   background: var(--white);
-  border-color: var(--line);
-  box-shadow: 0 10px 35px #6b8ba20b;
+  border-color: var(--blossom);
+  box-shadow: 0 10px 35px #482b4612;
 }
 .note {
   color: #4d4b66;
@@ -62,7 +65,7 @@ button { transition: background-color 120ms ease, box-shadow 120ms ease; }
   background: var(--can-can);
   color: var(--ink);
   font-weight: 700;
-  box-shadow: 0 3px 0 #883f601c;
+  box-shadow: 0 3px 0 #482b461c;
 }
 .primary:hover:not(:disabled) { background: #c9839b; }
 .secondary {

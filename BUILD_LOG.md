@@ -45,3 +45,10 @@ Production checkpoint: deployed to https://tokolens.vercel.app/ on the Hobby pla
 Mobile Lighthouse checkpoint: the homepage scored 91/100/96 and the saved report 87/100/96 for Performance/Accessibility/Best Practices. Both meet the brief's thresholds; raw JSON audits are saved. I added a reproducible favicon to address the 404 found in both audits. The fix still needs deployment, and manual accessibility/submission evidence remains incomplete.
 
 Palette experiment: I prepared a Can Can/Pigeon Post theme with supporting Blossom, Mandy's Pink and Bermuda Grey accents on design/pastel-theme. The baseline main branch retains the green palette. Lint, build and isolated HTTP checks passed; visual acceptance and new deployed Lighthouse scores remain pending.
+
+## Day 5 — 2026-12-19
+**Hours worked:** To be filled in from my actual time spent.
+**Shipped today:** I refined the isolated palette experiment so Can Can and Pigeon Post form the full-page canvas, with light content panels and the other colours as supporting accents. I updated the share-image background and darkened text/focus colours for readability on the stronger canvas.
+**Learned:** A palette's primary colours need to occupy the main visual surfaces, rather than appearing only on controls. Stronger background colour also requires recalculating contrast for secondary text and focus indicators.
+**Stuck on:** The revised theme needs visual acceptance and a fresh deployed audit before merging. Arbitrary-recipient email, customer conversations, screenshots/video and final written deliverables still need completion or verification.
+**Tomorrow:** I plan to finish the accepted design, remaining submission evidence and final checks. I will update this entry as today's work progresses.
