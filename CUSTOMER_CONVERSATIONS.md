@@ -67,3 +67,15 @@ They saw potential in caching, asynchronous batch processing and routing, but wa
 ## Follow-up needed before submission
 
 Participant B does not meet the API-customer criterion, so I need at least one additional qualifying conversation. Krishna and Participant C report bundled organisational access, but I still need to establish that they personally pay for or manage the relevant API usage; access alone does not establish budget responsibility. I also need the missing dates, durations and approximate API expenditure, or an explicit statement that the API component cannot be separated from the bundle. I will confirm quote accuracy with the participants, especially the discrepancy in Participant B's original usage description, and preserve anonymity when sharing these notes.
+
+## Requirement status
+
+The brief asks for three real conversations with people who pay for LLM APIs, each lasting 10–15 minutes. I have three real conversations documented, but cannot yet claim three verified qualifying interviews.
+
+| Participant | Evidence available | Remaining qualification |
+| --- | --- | --- |
+| Krishna | Identified with consent; enterprise Claude Code access reported | Confirm paid API usage and responsibility, attributable spend or inseparable bundle, date and actual duration |
+| Participant B | Anonymous developer using ChatGPT Go; no API access | Supplementary research only; replace for the required three |
+| Participant C | Anonymous professional; organisational GPT package reported | Confirm paid API usage and responsibility, attributable spend or inseparable bundle, date and actual duration |
+
+My follow-up will ask whether the arrangement includes application API requests rather than only chat or coding-assistant access, who pays or controls that usage, its approximate monthly cost, and the interview date and duration. I will retain the answer as supplied, including uncertainty or refusal to disclose, and will not estimate private expenditure from a public subscription price. A replacement interview must supply its own genuine notes and at least three direct quotes; an invented example cannot close this requirement.

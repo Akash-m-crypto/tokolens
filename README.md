@@ -27,7 +27,7 @@ For durable deployment, create a Postgres database, execute `db/schema.sql` and 
 ## Submission assets
 
 - Live URL: [tokolens.vercel.app](https://tokolens.vercel.app/).
-- Demo video: not recorded.
+- Demo video: [TokoLens project demo](https://drive.google.com/file/d/1ar7GuTLyRExs1JMQPOEXHdofHXyTosaq/view?usp=sharing) (approximately nine minutes). Anonymous playback still needs confirmation.
 - Screenshots: five production screenshots are included below, with browser chrome and personal inbox information cropped out.
 - Validation: the latest implementation checkpoint has 72 passing tests, lint, a production build and isolated production HTTP checks. I confirmed the deployed palette switch and persistence after refresh. The committed Lighthouse exports predate the final palette control; a fresh audit and remote CI verification remain pending. See TESTS.md for the validation history.
 - Customer research: three conversations are documented in CUSTOMER_CONVERSATIONS.md. One is supplementary feedback from a subscription-only user; at least one replacement API-customer interview and remaining participant metadata are still needed.
