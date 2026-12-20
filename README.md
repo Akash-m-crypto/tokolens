@@ -2,6 +2,8 @@
 
 I am building TokoLens as an independent LLM API cost audit for technical founders and engineering leads. It compares manually entered workloads against sourced pricing and task tiers, then saves a report with a verdict, an incremental savings chart and expandable evidence.
 
+**Why TokoLens?** I combined “Toko,” a shortened reference to tokens, with “Lens,” representing a clearer view of how token usage translates into cost. The name reflects the product's purpose: bringing spending, optimisation opportunities and their assumptions into focus so users can inspect the reasoning behind a recommendation. “By Meterline” connects the tool to the fictional company in the assignment.
+
 ## Current status
 
 This is a working assignment in progress. Nineteen models cover six providers; DeepSeek has only two distinct current models, an explicit exception to the requested three per provider. Replacement, caching, batch, routing and an illustrative Meterline offer are calculated deterministically. Task tiers and token volumes are planning assumptions, not proof of replacement quality. The original Gemini intake-to-report flow and hosted report persistence are verified. Token-volume clarification, private lead capture/protection, dynamic sharing previews and a bounded Resend adapter are implemented. The extended intake schema, hosted contact capture and report-email delivery to the permitted test inbox are verified. The token-helper interaction, Vercel production deployment and report-email delivery with a public link are verified. Mobile Lighthouse passed the required thresholds on the homepage (91/100/96) and saved report (87/100/96); final submission checks remain in progress. Arbitrary-recipient email still requires a verified sender domain.
@@ -27,7 +29,7 @@ For durable deployment, create a Postgres database, execute `db/schema.sql` and 
 ## Submission assets
 
 - Live URL: [tokolens.vercel.app](https://tokolens.vercel.app/).
-- Demo video: [TokoLens project demo](https://drive.google.com/file/d/1ar7GuTLyRExs1JMQPOEXHdofHXyTosaq/view?usp=sharing) (approximately nine minutes). Anonymous playback still needs confirmation.
+- Demo video: [TokoLens project demo](https://drive.google.com/file/d/1ar7GuTLyRExs1JMQPOEXHdofHXyTosaq/view?usp=sharing) (approximately nine minutes). I verified playback using a different Google account; signed-out playback has not been confirmed.
 - Screenshots: five production screenshots are included below, with browser chrome and personal inbox information cropped out.
 - Validation: the latest implementation checkpoint has 72 passing tests, lint, a production build and isolated production HTTP checks. I confirmed the deployed palette switch and persistence after refresh. The committed Lighthouse exports predate the final palette control; a fresh audit and remote CI verification remain pending. See TESTS.md for the validation history.
 - Customer research: three conversations are documented in CUSTOMER_CONVERSATIONS.md. One is supplementary feedback from a subscription-only user; at least one replacement API-customer interview and remaining participant metadata are still needed.
